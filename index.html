@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f6">
+  <meta name="description" content="Страница бонусов и ежедневных наград для приложения Сибирского медведя">
+  <title>Бонусы — Клуб медведя</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="bear-mark" viewBox="0 0 64 64">
+      <circle class="bear-ear" cx="15" cy="15" r="10"/>
+      <circle class="bear-ear" cx="49" cy="15" r="10"/>
+      <circle class="bear-inner" cx="15" cy="15" r="4.5"/>
+      <circle class="bear-inner" cx="49" cy="15" r="4.5"/>
+      <circle class="bear-head" cx="32" cy="36" r="23"/>
+      <circle class="bear-eye" cx="24" cy="32" r="2.6"/>
+      <circle class="bear-eye" cx="40" cy="32" r="2.6"/>
+      <ellipse class="bear-muzzle" cx="32" cy="44" rx="12" ry="9"/>
+      <ellipse class="bear-nose" cx="32" cy="40.5" rx="3.6" ry="2.7"/>
+      <path class="bear-mouth" d="M32 43.2 L32 46.2 M32 46.2 Q28 49.2 25 46.6 M32 46.2 Q36 49.2 39 46.6"/>
+    </symbol>
+
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7.2V12l3.2 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-wheel" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 3.6v16.8M3.6 12h16.8M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24">
+      <rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 9h17M12 9v11M12 9c-2.6 0-4.6-1.4-4.6-3.2S9.4 4 12 6.2C14.6 4 16.6 4 16.6 5.8S14.6 9 12 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="page-bar">
+      <button class="back-button" id="back-button" type="button" aria-label="Назад в приложение">
+        <svg class="icon"><use href="#icon-back"/></svg>
+      </button>
+      <div class="page-heading">
+        <span>Сибирский медведь</span>
+        <h1>Бонусы</h1>
+      </div>
+      <span class="brand-badge" aria-label="Клуб бонусов Сибирского медведя">
+        <svg viewBox="0 0 64 64"><use href="#bear-mark"/></svg>
+      </span>
+    </header>
+
+    <main class="app-main">
+      <div class="screen-body">
+        <section class="profile-strip panel" aria-label="Профиль участника">
+          <span class="avatar" data-user-avatar>А</span>
+          <div class="profile-copy">
+            <strong>Договор № 08088</strong>
+            <span data-user-name>Артём Соколов</span>
+          </div>
+          <span class="club-chip">Следопыт</span>
+        </section>
+
+        <section class="balance-block" aria-label="Бонусный баланс">
+          <div class="balance-row">
+            <div>
+              <span class="balance-label">Бонусный баланс</span>
+              <div class="balance-value"><strong id="points-value">120</strong><span>баллов</span></div>
+            </div>
+            <button class="pill-button" id="claim-button" type="button">Забрать +50</button>
+          </div>
+          <p class="balance-note" id="claim-note">Ежедневная награда доступна сегодня</p>
+        </section>
+
+        <button class="banner banner-orange" id="tariff-banner" type="button">
+          <span class="banner-copy">
+            <small>Тариф</small>
+            <strong>200 Мбит/с</strong>
+            <em>GPON · Интернет и ТВ</em>
+          </span>
+          <svg class="banner-art" viewBox="0 0 160 160" aria-hidden="true">
+            <defs>
+              <radialGradient id="globeFill" cx="35%" cy="28%" r="78%">
+                <stop offset="0" stop-color="#ffe1a3"/>
+                <stop offset=".45" stop-color="#ffb43d"/>
+                <stop offset="1" stop-color="#e86f00"/>
+              </radialGradient>
+            </defs>
+            <circle cx="92" cy="84" r="64" fill="url(#globeFill)"/>
+            <path d="M55 62c14-12 30-12 42-3-7 8-4 16 9 19-9 13-26 18-39 10-9-6-14-17-12-26Z" fill="#ffd489" opacity=".5"/>
+            <path d="M105 41c9 6 15 15 17 25-8-4-16-4-22 1 3-8 5-17 5-26Z" fill="#ffe3ad" opacity=".45"/>
+            <circle cx="73" cy="58" r="7" fill="#ffe9c2" opacity=".4"/>
+            <path d="M40 121c22 9 55 10 88 1" fill="none" stroke="#ffd9a0" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="banner banner-blue" id="camera-banner" type="button">
+          <span class="banner-copy">
+            <small>Всегда на страже</small>
+            <strong>ДОЗОР</strong>
+            <em>Умное видеонаблюдение</em>
+          </span>
+          <svg class="banner-art banner-art-camera" viewBox="0 0 180 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="cameraBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8fe3ff"/>
+                <stop offset=".5" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#0284c7"/>
+              </linearGradient>
+              <radialGradient id="cameraLens" cx="35%" cy="30%" r="80%">
+                <stop offset="0" stop-color="#bae6fd"/>
+                <stop offset=".55" stop-color="#0ea5e9"/>
+                <stop offset="1" stop-color="#075985"/>
+              </radialGradient>
+            </defs>
+            <rect x="44" y="46" width="86" height="56" rx="16" fill="url(#cameraBody)"/>
+            <rect x="52" y="53" width="52" height="12" rx="6" fill="#bff0ff" opacity=".45"/>
+            <circle cx="124" cy="74" r="25" fill="#075985"/>
+            <circle cx="124" cy="74" r="18" fill="#0c4a6e"/>
+            <circle cx="124" cy="74" r="11" fill="url(#cameraLens)"/>
+            <circle cx="119" cy="69" r="4" fill="#e0f7ff" opacity=".8"/>
+            <rect x="74" y="101" width="30" height="18" rx="6" fill="#0284c7"/>
+            <rect x="58" y="117" width="62" height="10" rx="5" fill="#0369a1"/>
+            <path d="M44 62h-8a6 6 0 0 0-6 6v8" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+          </svg>
+        </button>
+
+        <nav class="quick-menu panel" aria-label="Разделы страницы">
+          <button class="menu-row" type="button" data-scroll="streak-section">
+            <span class="menu-icon"><svg class="icon"><use href="#icon-clock"/></svg></span>
+            <span class="menu-label">Награды за серию<small class="menu-sub">Бонусы за регулярные входы</small></span>
+            <svg class="chevron"><use href="#icon-chevron"/></svg>
+          </button>
+          <button class="menu-row" type="button" data-scroll="roulette-section">
+            <span class="menu-icon"><svg class="icon"><use href="#icon-wheel"/></svg></span>
+            <span class="menu-label">Рулетка бонусов<small class="menu-sub">Одна попытка в день</small></span>
+            <svg class="chevron"><use href="#icon-chevron"/></svg>
+          </button>
+          <button class="menu-row" type="button" data-scroll="rewards-section">
+            <span class="menu-icon"><svg class="icon"><use href="#icon-gift"/></svg></span>
+            <span class="menu-label">Витрина бонусов<small class="menu-sub">Обменяй баллы на подарки</small></span>
+            <svg class="chevron"><use href="#icon-chevron"/></svg>
+          </button>
+        </nav>
+
+        <section class="panel section-card" id="streak-section" aria-label="Награды за серию входов">
+          <div class="section-heading">
+            <div><p class="eyebrow">Привычка</p><h2>Награды за серию</h2></div>
+            <span class="tag" id="streak-tag">3 дня</span>
+          </div>
+          <div class="streak-track" id="streak-track" aria-hidden="true"></div>
+          <p class="streak-hint" id="streak-hint"></p>
+          <div class="streak-rewards" id="streak-rewards"></div>
+        </section>
+
+        <section class="panel section-card calendar-section" id="calendar-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Регулярность</p><h2>Календарь</h2></div>
+            <span class="month-label" id="month-label"></span>
+          </div>
+          <div class="weekdays" aria-hidden="true"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+          <div class="calendar" id="calendar" aria-label="Календарь посещений"></div>
+          <div class="legend"><span><i class="legend-dot checked"></i>Награда получена</span><span><i class="legend-dot current"></i>Сегодня</span></div>
+        </section>
+
+        <section class="panel section-card game-card" id="game-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Бонус дня</p><h2>Лесная находка</h2></div>
+            <span class="tag">1 попытка</span>
+          </div>
+          <p class="section-description">Найди одну из наград дня. Попытка доступна один раз в сутки.</p>
+          <div class="find-area">
+            <div class="find-cards" id="find-cards">
+              <button class="find-card" data-index="0" aria-label="Открыть первую карточку"><span>?</span></button>
+              <button class="find-card" data-index="1" aria-label="Открыть вторую карточку"><span>?</span></button>
+              <button class="find-card" data-index="2" aria-label="Открыть третью карточку"><span>?</span></button>
+            </div>
+            <p class="game-result" id="game-result" aria-live="polite">Выбери одну карточку</p>
+          </div>
+        </section>
+
+        <section class="panel section-card roulette-section" id="roulette-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Испытай удачу</p><h2>Рулетка бонусов</h2></div>
+            <span class="tag" id="roulette-tag">1 попытка</span>
+          </div>
+          <div class="roulette-layout">
+            <div class="roulette-wrap">
+              <span class="roulette-pointer" aria-hidden="true"></span>
+              <div class="roulette-wheel" id="roulette-wheel" aria-hidden="true"></div>
+              <span class="roulette-hub" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#bear-mark"/></svg></span>
+            </div>
+            <div class="roulette-info">
+              <p class="roulette-description">Крути колесо раз в день и забирай баллы. Приз определяется случайно.</p>
+              <p class="roulette-result" id="roulette-result" aria-live="polite">Испытай удачу</p>
+              <button class="button button-primary" id="roulette-button" type="button">Крутить</button>
+              <p class="button-note" id="roulette-note">1 попытка в день</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="promos-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Только для абонентов</p><h2>Акции</h2></div>
+            <span class="tag">Демо</span>
+          </div>
+          <div class="promos-grid" id="promos-grid" data-promos></div>
+        </section>
+
+        <section class="panel section-card" id="rewards-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Твои баллы — твои возможности</p><h2>Витрина бонусов</h2></div>
+            <span class="tag">Демо-каталог</span>
+          </div>
+          <div class="rewards-grid" id="rewards-grid"></div>
+        </section>
+
+        <details class="panel demo-panel" id="metrics-panel">
+          <summary class="metrics-summary">
+            <span class="menu-icon"><svg class="icon"><use href="#icon-chart"/></svg></span>
+            <span class="menu-label">Демо-метрики<small class="menu-sub">Для защиты проекта</small></span>
+            <svg class="chevron"><use href="#icon-chevron"/></svg>
+          </summary>
+          <div class="metrics-body" id="metrics-section">
+            <div class="section-heading">
+              <div><p class="eyebrow">Статистика</p><h2>Метрики демо</h2></div>
+              <button class="button button-secondary" id="metrics-reset" type="button">Сбросить</button>
+            </div>
+            <div class="metrics-grid" id="metrics-grid"></div>
+            <p class="metrics-note">Считаются по локальному журналу событий: открытия страницы, ежедневные награды, игры, обмены и открытия акций. В production события уходят в продуктовую аналитику.</p>
+          </div>
+        </details>
+
+        <p class="page-note">Демонстрационный прототип. Баллы и бонусы тестовые.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

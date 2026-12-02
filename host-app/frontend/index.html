@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <title>Сибирский Медведь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="host-app" id="hostApp">
+      <main class="app-content" id="hostScroll">
+        <section class="host-tab is-active" data-host-tab="home">
+          <div class="user-row">
+            <div class="user-left">
+              <div class="avatar">ТЕ</div>
+              <div class="user-info">
+                <div class="contract-num">Договор № 08088</div>
+                <div class="user-name">Терентьева Елена Юрьевна</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="balance-row">
+            <div class="balance-sum">2 778<span>,51 ₽</span></div>
+            <button class="btn-orange-pill" type="button" data-stub="Оплата по СБП">Пополнить</button>
+          </div>
+
+          <div class="banner banner-orange">
+            <div class="banner-text">
+              <span class="banner-sub-top">Тариф</span>
+              <div class="banner-big">200 <span>Мбит/с</span></div>
+            </div>
+            <svg class="banner-art art-globe" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="g1" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFE17D"/>
+                  <stop offset="50%" stop-color="#FF9B1A"/>
+                  <stop offset="100%" stop-color="#D95B00"/>
+                </radialGradient>
+              </defs>
+              <circle cx="72" cy="72" r="62" fill="url(#g1)"/>
+              <ellipse cx="72" cy="72" rx="62" ry="22" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+              <ellipse cx="72" cy="72" rx="28" ry="62" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="banner banner-blue">
+            <div class="banner-text">
+              <span class="banner-sub-top">Всегда на страже</span>
+              <div class="banner-dozor">ДОЗОР</div>
+              <span class="banner-sub">Умное видеонаблюдение</span>
+            </div>
+            <svg class="banner-art art-cam" viewBox="0 0 150 110" fill="none" aria-hidden="true">
+              <rect x="28" y="20" width="96" height="54" rx="14" fill="#5CCCF6"/>
+              <rect x="18" y="28" width="24" height="38" rx="8" fill="#46C2F0"/>
+              <circle cx="48" cy="47" r="15" fill="#0B3E75"/>
+              <circle cx="48" cy="47" r="8" fill="#1868B7"/>
+              <circle cx="45" cy="44" r="3" fill="#B5EEFF"/>
+              <path d="M98 74v18H72" stroke="#53C8F5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <button class="bonus-widget" id="bonusWidget" type="button" data-open-mvp>
+            <span class="bonus-widget-top">
+              <span class="bonus-widget-bear" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="15" cy="15" r="10" fill="#F2C58A"/>
+                  <circle cx="49" cy="15" r="10" fill="#F2C58A"/>
+                  <circle cx="15" cy="15" r="4.5" fill="#6B3F1D"/>
+                  <circle cx="49" cy="15" r="4.5" fill="#6B3F1D"/>
+                  <circle cx="32" cy="36" r="23" fill="#F2C58A"/>
+                  <circle cx="24" cy="32" r="2.6" fill="#3A2412"/>
+                  <circle cx="40" cy="32" r="2.6" fill="#3A2412"/>
+                  <ellipse cx="32" cy="44" rx="12" ry="9" fill="#FFE3B0"/>
+                  <ellipse cx="32" cy="40.5" rx="3.6" ry="2.7" fill="#3A2412"/>
+                  <path d="M32 43.2 L32 46.2 M32 46.2 Q28 49.2 25 46.6 M32 46.2 Q36 49.2 39 46.6" fill="none" stroke="#3A2412" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="bonus-widget-copy">
+                <span class="bonus-widget-eyebrow">Клуб медведя</span>
+                <span class="bonus-widget-title">Бонусы за вход</span>
+                <span class="bonus-widget-sub" id="bonusWidgetSub">Награда дня доступна</span>
+              </span>
+              <span class="bonus-widget-points"><strong id="bonusWidgetPoints">120</strong><span>Б</span></span>
+            </span>
+            <span class="bonus-widget-bottom">
+              <span class="bonus-widget-stat"><strong id="bonusWidgetStreak">3 дня</strong><span>серия</span></span>
+              <span class="bonus-widget-stat"><strong id="bonusWidgetReward">+50 Б</strong><span>за вход</span></span>
+              <span class="bonus-widget-cta">Открыть
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="menu-card">
+            <button class="menu-row" type="button" data-stub="Обещанный платёж на 5 дней">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              </span>
+              <span class="menu-title">Обещанный платёж</span>
+              <span class="chevron">›</span>
+            </button>
+
+            <button class="menu-row" type="button" data-stub="Пополнение счёта">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span class="menu-title">Пополнить счёт</span>
+              <span class="chevron">›</span>
+            </button>
+
+            <button class="menu-row" type="button" data-stub="Детализация за месяц">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </span>
+              <span class="menu-title">Детализация</span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="host-tab" data-host-tab="services">
+          <div class="page-head">
+            <h1 class="page-h1">Услуги</h1>
+          </div>
+
+          <div class="services-grid">
+            <button class="tile tile-orange" type="button" data-stub="Тариф 200 Мбит/с">
+              <span class="tile-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EC9B51" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              </span>
+              <svg class="tile-art" width="90" height="80" viewBox="0 0 96 86" fill="none" aria-hidden="true">
+                <circle cx="48" cy="43" r="26" fill="#F57C00"/>
+                <ellipse cx="48" cy="45" rx="40" ry="11" transform="rotate(-14 48 45)" stroke="rgba(255,228,196,0.75)" stroke-width="6"/>
+              </svg>
+              <span class="tile-title">Интернет и ТВ</span>
+            </button>
+
+            <button class="tile tile-green" type="button" data-stub="Пакеты до 185 каналов">
+              <span class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6D9E39" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M8 3l4 3 4-3"/></svg>
+              </span>
+              <svg class="tile-art" width="82" height="70" viewBox="0 0 86 74" fill="none" aria-hidden="true">
+                <rect x="12" y="18" width="62" height="44" rx="8" fill="#5B882D"/>
+                <rect x="8" y="24" width="70" height="40" rx="9" fill="#7AB23E"/>
+                <rect x="52" y="48" width="14" height="5" rx="2.5" fill="#B7DF89"/>
+              </svg>
+              <span class="tile-title">ТВ пакеты</span>
+            </button>
+
+            <button class="tile tile-blue" type="button" data-open-mvp>
+              <div class="tile-top">
+                <span class="tile-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1273E8" stroke-width="2.2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+                </span>
+                <span class="tile-badge" id="serviceTileBadge">+50 Б</span>
+              </div>
+              <svg class="tile-art" width="78" height="78" viewBox="0 0 82 82" fill="none" aria-hidden="true">
+                <circle cx="41" cy="41" r="34" fill="#FFFFFF" fill-opacity="0.18"/>
+                <path d="M41 11A30 30 0 0 1 71 41H41V11Z" fill="#FFD200"/>
+                <path d="M71 41A30 30 0 0 1 41 71V41H71Z" fill="#FFFFFF"/>
+                <path d="M41 71A30 30 0 0 1 11 41H41V71Z" fill="#F57C00"/>
+                <path d="M11 41A30 30 0 0 1 41 11V41H11Z" fill="#6EC6FF"/>
+                <circle cx="41" cy="41" r="10" fill="#FFFFFF"/>
+                <circle cx="41" cy="41" r="5" fill="#1273E8"/>
+              </svg>
+              <span class="tile-title">Бонусы и рулетка</span>
+            </button>
+
+            <button class="tile tile-sky" type="button" data-stub="Облачное видеонаблюдение Дозор">
+              <span class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </span>
+              <svg class="tile-art" width="80" height="62" viewBox="0 0 84 66" fill="none" aria-hidden="true">
+                <rect x="16" y="14" width="54" height="32" rx="9" fill="#FFFFFF"/>
+                <circle cx="30" cy="30" r="9" fill="#1273E8"/>
+                <circle cx="30" cy="30" r="4" fill="#8CD6FF"/>
+                <path d="M54 46v10H40" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="tile-title">Камеры Дозор</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="host-tab" data-host-tab="support">
+          <h1 class="page-h1">Поддержка</h1>
+          <div class="menu-card">
+            <button class="menu-row" type="button" data-stub="Чат поддержки">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="menu-title">Написать в чат</span>
+              <span class="chevron">›</span>
+            </button>
+            <button class="menu-row" type="button" data-stub="Телефон +7 (953) 895-11-69">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="menu-title">Позвонить +7 (953) 895-11-69</span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="host-tab" data-host-tab="news">
+          <h1 class="page-h1">Новости</h1>
+          <div class="card">
+            <h3 class="news-title">Новые бонусы за ежедневный вход</h3>
+            <p class="card-sub">Заходите в приложение каждый день, копите баллы и крутите колесо призов.</p>
+            <button class="btn btn-primary btn-sm" style="margin-top:12px" type="button" data-open-mvp>Открыть бонусы</button>
+          </div>
+          <div class="card">
+            <h3 class="news-title">Видеонаблюдение Дозор</h3>
+            <p class="card-sub">Удалённый просмотр с телефона и облачный архив до 14 дней.</p>
+          </div>
+        </section>
+
+        <section class="host-tab" data-host-tab="more">
+          <h1 class="page-h1">Ещё</h1>
+          <div class="menu-card">
+            <button class="menu-row" type="button" data-open-mvp>
+              <span class="menu-icon is-orange">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+              </span>
+              <span class="menu-title">Бонусы и призы</span>
+              <span class="chevron">›</span>
+            </button>
+            <button class="menu-row" type="button" data-stub="О проекте">
+              <span class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </span>
+              <span class="menu-title">О проекте</span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <button class="floating-tab" id="floatingBonusTab" type="button" data-open-mvp aria-label="Открыть бонусы">
+        <span class="floating-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <circle cx="15" cy="15" r="10" fill="#F2C58A"/>
+            <circle cx="49" cy="15" r="10" fill="#F2C58A"/>
+            <circle cx="15" cy="15" r="4.5" fill="#6B3F1D"/>
+            <circle cx="49" cy="15" r="4.5" fill="#6B3F1D"/>
+            <circle cx="32" cy="36" r="23" fill="#F2C58A"/>
+            <circle cx="24" cy="32" r="2.6" fill="#3A2412"/>
+            <circle cx="40" cy="32" r="2.6" fill="#3A2412"/>
+            <ellipse cx="32" cy="44" rx="12" ry="9" fill="#FFE3B0"/>
+            <ellipse cx="32" cy="40.5" rx="3.6" ry="2.7" fill="#3A2412"/>
+          </svg>
+        </span>
+        <span class="floating-text">
+          <strong id="floatingBonusMain">+50 Б</strong>
+          <span id="floatingBonusSub">За вход</span>
+        </span>
+        <span class="floating-dot" id="floatingBonusDot"></span>
+      </button>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn is-active" type="button" data-host-nav="home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.6V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.4L12 3.2z"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-btn" type="button" data-host-nav="services">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+          <span>Услуги</span>
+          <span class="nav-dot" id="servicesNavDot"></span>
+        </button>
+        <button class="nav-btn" type="button" data-host-nav="support">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span>Поддержка</span>
+        </button>
+        <button class="nav-btn" type="button" data-host-nav="news">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4zm3 4h10v2H7V8zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/></svg>
+          <span>Новости</span>
+        </button>
+        <button class="nav-btn" type="button" data-host-nav="more">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>
+          <span>Ещё</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mvp-app" id="mvpApp" hidden>
+      <iframe id="mvpFrame" title="Бонусы — Клуб медведя"></iframe>
+      <div class="mvp-loading" id="mvpLoading">
+        <span class="mvp-spinner" aria-hidden="true"></span>
+        Загружаем бонусы…
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
