@@ -154,7 +154,7 @@ api.getProfile().then(profile => {
   const name = profile.name || "Пользователь";
   document.querySelectorAll("[data-user-name]").forEach(element => { element.textContent = name; });
   document.querySelectorAll("[data-user-avatar]").forEach(element => {
-    element.textContent = name.slice(0, 1).toUpperCase();
+    element.textContent = profile.avatar || name.slice(0, 1).toUpperCase();
   });
 }).catch(error => console.warn("Профиль недоступен:", error));
 

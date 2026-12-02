@@ -5,7 +5,7 @@ const API_BASE_URL = "";
 
 export const api = {
   async getProfile() {
-    if (DEMO_MODE) return { id: "demo-user", name: "Артём" };
+    if (DEMO_MODE) return { id: "demo-user", name: "Артем", avatar: "А" };
     const response = await fetch(`${API_BASE_URL}/profile`);
     if (!response.ok) throw new Error("Не удалось загрузить профиль");
     return response.json();
