@@ -1,7 +1,6 @@
 import { CONFIG } from "./config.js";
 import { localDateKey } from "./date.js";
 import { nextStreakReward } from "./game.js";
-import { getMetrics } from "./analytics.js";
 
 export function pluralDays(count) {
   const mod10 = count % 10;
@@ -207,32 +206,4 @@ export function renderCalendar(state) {
     if (day === now.getDate()) cell.classList.add("today");
     calendar.append(cell);
   }
-}
-
-// Демо-метрики для защиты проекта: считаются по локальному журналу событий.
-export function renderMetrics(state) {
-  const metrics = getMetrics(state);
-  const items = [
-    { label: "Открытий страницы", value: metrics.opens.toLocaleString("ru-RU") },
-    { label: "Дней с наградой", value: `${metrics.claimDays} из ${metrics.activeDays}` },
-    { label: "Claim rate", value: `${metrics.claimRate}%` },
-    { label: "Текущая серия", value: `${metrics.currentStreak} ${pluralDays(metrics.currentStreak)}` },
-    { label: "Макс. серия", value: `${metrics.maxStreak} ${pluralDays(metrics.maxStreak)}` },
-    { label: "Игр сыграно", value: metrics.gamePlays.toLocaleString("ru-RU") },
-    { label: "Вращений рулетки", value: metrics.rouletteSpins.toLocaleString("ru-RU") },
-    { label: "Обменов бонусов", value: metrics.redemptions.toLocaleString("ru-RU") },
-    { label: "Открытий акций", value: metrics.promoOpens.toLocaleString("ru-RU") },
-    { label: "Наград за серию", value: metrics.streakRewards.toLocaleString("ru-RU") }
-  ];
-  const grid = document.querySelector("#metrics-grid");
-  grid.replaceChildren(...items.map(item => {
-    const card = document.createElement("div");
-    card.className = "metric-card";
-    const value = document.createElement("strong");
-    value.textContent = item.value;
-    const label = document.createElement("span");
-    label.textContent = item.label;
-    card.append(value, label);
-    return card;
-  }));
 }

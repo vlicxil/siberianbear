@@ -1,11 +1,10 @@
 import { CONFIG } from "./config.js";
 import { loadState, saveState } from "./storage.js";
 import { claimDaily, claimStreakReward, playForestFind, redeemReward, spinRoulette } from "./game.js";
-import { renderState, renderRewards, renderPromos, renderMetrics, pluralDays } from "./ui.js";
+import { renderState, renderRewards, renderPromos, pluralDays } from "./ui.js";
 import { localDateKey } from "./date.js";
 import { api } from "./api.js";
 import { nativeBridge } from "./bridge.js";
-import { track, resetMetrics } from "./analytics.js";
 import { buildRoulette, spinTo, isSpinning } from "./roulette.js";
 
 const state = loadState();
@@ -23,7 +22,6 @@ function notify(message) {
 function persistAndRender() {
   saveState(state);
   renderState(state);
-  renderMetrics(state);
 }
 
 // ---------- Навигация внутри страницы ----------
@@ -39,7 +37,6 @@ document.querySelector("#back-button").addEventListener("click", () => {
 document.querySelector("#claim-button").addEventListener("click", async () => {
   const result = claimDaily(state, today());
   if (!result.ok) return notify(result.reason);
-  track("daily_claim", { amount: result.amount });
   persistAndRender();
   notify(`Начислено +${result.amount} баллов`);
   nativeBridge.send("dailyRewardClaimed", { amount: result.amount, date: today() });
@@ -53,7 +50,6 @@ document.querySelector("#streak-rewards").addEventListener("click", async event 
   if (!button) return;
   const result = claimStreakReward(state);
   if (!result.ok) return notify(result.reason);
-  track("streak_reward", { day: result.day, amount: result.amount });
   persistAndRender();
   notify(`Награда за ${result.day} ${pluralDays(result.day)}: +${result.amount} баллов`);
   nativeBridge.send("streakRewardClaimed", { day: result.day, amount: result.amount });
@@ -71,7 +67,6 @@ document.querySelectorAll(".find-card").forEach(card => {
       item.querySelector("span").textContent = item === card ? "🎁" : "🐾";
     });
     document.querySelector("#game-result").textContent = `Ты нашёл ${result.amount} баллов!`;
-    track("game_play", { amount: result.amount });
     persistAndRender();
     notify(`+${result.amount} баллов добавлено`);
     nativeBridge.send("miniGameCompleted", { amount: result.amount });
@@ -95,7 +90,6 @@ document.querySelector("#roulette-button").addEventListener("click", async () =>
 
   await spinTo(result.index);
 
-  track("roulette_spin", { index: result.index, amount: result.amount });
   persistAndRender();
   notify(`Рулетка: +${result.amount} баллов`);
   nativeBridge.send("rouletteSpun", { index: result.index, amount: result.amount });
@@ -111,7 +105,6 @@ document.querySelector("#rewards-grid").addEventListener("click", async event =>
   if (!reward) return;
   const result = redeemReward(state, reward, today());
   if (!result.ok) return notify(result.reason);
-  track("redeem", { rewardId: reward.id, cost: reward.cost });
   persistAndRender();
   notify(`Обмен «${reward.title}» оформлен в демо-режиме`);
   nativeBridge.send("rewardRedeemed", { rewardId: reward.id, cost: reward.cost });
@@ -123,8 +116,6 @@ document.querySelector("#rewards-grid").addEventListener("click", async event =>
 function openPromo(promoId) {
   const promo = CONFIG.promos.find(item => item.id === promoId);
   if (!promo) return;
-  track("promo_open", { promoId: promo.id });
-  renderMetrics(state);
   nativeBridge.send("promoOpened", { promoId: promo.id });
   notify(`Акция «${promo.title}» открыта в демо-режиме`);
 }
@@ -148,13 +139,6 @@ document.querySelector(".app-main").addEventListener("click", event => {
 document.querySelector("#tariff-banner").addEventListener("click", () => openPromo("gigabit"));
 document.querySelector("#camera-banner").addEventListener("click", () => openPromo("camera"));
 
-// ---------- Демо-метрики ----------
-document.querySelector("#metrics-reset").addEventListener("click", () => {
-  resetMetrics();
-  renderMetrics(state);
-  notify("Метрики демо сброшены");
-});
-
 function restoreGameState() {
   if (state.lastGameDate === today()) {
     document.querySelectorAll(".find-card").forEach(card => {
@@ -174,11 +158,9 @@ api.getProfile().then(profile => {
   });
 }).catch(error => console.warn("Профиль недоступен:", error));
 
-track("page_open");
 nativeBridge.send("pageOpened", { page: "bonuses" });
 renderRewards();
 renderPromos();
 restoreGameState();
 buildRoulette(state, today());
 renderState(state);
-renderMetrics(state);
