@@ -197,6 +197,14 @@ button {
   gap: 8px;
 }
 
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  min-width: 0;
+}
+
 .hero-eyebrow {
   display: block;
   color: #4b7c97;
@@ -234,23 +242,6 @@ button {
 }
 
 .name-edit .icon { width: 15px; height: 15px; }
-
-.mood-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 138px;
-  padding: 7px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: #5b6875;
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.15;
-  box-shadow: 0 4px 12px rgba(70, 111, 138, 0.1);
-}
-
-.mood-emoji { font-size: 14px; line-height: 1; }
 
 .bear-scene {
   position: relative;
@@ -338,12 +329,46 @@ button {
   gap: 10px;
 }
 
+.section-heading-toggle {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.section-heading-toggle > span { min-width: 0; }
+
 .section-heading h2 {
   margin: 2px 0 0;
   color: #2f251d;
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.section-chevron {
+  width: 19px;
+  height: 19px;
+  margin-top: 20px;
+  flex-shrink: 0;
+  color: #7e8b99;
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.section-heading-toggle[aria-expanded="false"] .section-chevron {
+  transform: rotate(180deg);
+}
+
+.discounts-section.is-collapsed .discounts-grid {
+  display: none;
+}
+
+.discounts-section.is-collapsed .section-description {
+  margin-bottom: 0;
 }
 
 .section-description {
@@ -369,21 +394,22 @@ button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   overflow: hidden;
-  padding: 14px 16px;
-  border: 1px solid #ffe1a0;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #fff6dc, #ffe4a1);
-  box-shadow: 0 10px 24px rgba(180, 130, 30, 0.16);
+  min-width: 56px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 225, 160, 0.9);
+  border-radius: 14px;
+  background: rgba(255, 247, 225, 0.88);
+  box-shadow: 0 5px 14px rgba(180, 130, 30, 0.12);
 }
 
 .honey-card::after {
   position: absolute;
   right: -28px;
   bottom: -42px;
-  width: 110px;
-  height: 110px;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.28);
   content: "";
@@ -391,73 +417,27 @@ button {
 
 .honey-icon {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   place-items: center;
-  border-radius: 16px;
+  border-radius: 8px;
   background: #fff9e8;
   color: #c8871c;
   box-shadow: 0 5px 14px rgba(167, 115, 23, 0.16);
 }
 
-.honey-icon .icon { width: 28px; height: 28px; }
-
-.honey-copy {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-width: 0;
-}
-
-.honey-eyebrow {
-  display: block;
-  color: #a4741c;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.honey-icon .icon { width: 18px; height: 18px; }
 
 .honey-balance {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 1px 0 2px;
-}
-
-.honey-balance strong {
+  position: relative;
+  z-index: 1;
   color: #4b3314;
-  font-size: 28px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.1;
-}
-
-.honey-balance span {
-  color: #8f6a2a;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.honey-hint {
-  display: block;
-  color: #9a7a3e;
-  font-size: 10px;
-  line-height: 1.3;
-}
-
-.honey-badge {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  padding: 6px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: #8f6a2a;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
+  margin: 0;
 }
 
 .tasks-panel { padding: 15px 14px; }
@@ -832,7 +812,6 @@ button {
   .screen-body { gap: 12px; padding: 10px 12px 24px; }
   .hero-card { padding: 15px 15px 0; border-radius: 24px; }
   .hero-name-row h2 { font-size: 28px; }
-  .mood-chip { max-width: 124px; padding: 6px 8px; font-size: 9.5px; }
   .bear-scene { margin-left: -15px; margin-right: -15px; }
   .stats-card { gap: 11px; padding: 12px 13px; }
   .stat-row { grid-template-columns: 34px 80px minmax(0, 1fr) 38px; gap: 8px; }
@@ -840,11 +819,6 @@ button {
   .stat-icon .icon { width: 18px; height: 18px; }
   .stat-label { font-size: 13px; }
   .stat-value { font-size: 12px; }
-  .honey-card { gap: 10px; padding: 12px 13px; }
-  .honey-icon { width: 42px; height: 42px; border-radius: 14px; }
-  .honey-icon .icon { width: 24px; height: 24px; }
-  .honey-balance strong { font-size: 25px; }
-  .honey-badge { padding: 5px 8px; font-size: 9.5px; }
   .tasks-panel { padding: 13px 12px; }
   .task-row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; }
   .task-row-icon { width: 32px; height: 32px; border-radius: 10px; }
@@ -860,15 +834,8 @@ button {
 
 @media (max-width: 340px) {
   .hero-name-row h2 { font-size: 25px; }
-  .mood-chip { max-width: 108px; font-size: 9px; }
   .stat-row { grid-template-columns: 32px 72px minmax(0, 1fr) 34px; gap: 7px; }
   .stat-label { font-size: 12px; }
-  .honey-card { gap: 8px; }
-  .honey-icon { width: 38px; height: 38px; }
-  .honey-icon .icon { width: 22px; height: 22px; }
-  .honey-balance strong { font-size: 23px; }
-  .honey-hint { font-size: 9px; }
-  .honey-badge { display: none; }
   .tasks-head h2 { font-size: 17px; }
   .task-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 7px; }
   .task-row-icon { width: 30px; height: 30px; }

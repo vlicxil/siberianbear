@@ -5,7 +5,6 @@ import {
   normalizeState,
   applyDailyState,
   todayKey,
-  moodInfo,
   accusative,
   honeyWord,
   daysWord,
@@ -60,7 +59,6 @@ function taskTitle(task) {
 
 function renderTasks() {
   const done = completedTaskCount(state);
-  $("tasks-badge").textContent = `${done} / ${TASKS.length}`;
   $("tasks-progress").textContent = `${done} / ${TASKS.length}`;
 
   $("task-list").innerHTML = taskSummary(state).map((task) => `
@@ -106,24 +104,15 @@ function renderDiscounts() {
 }
 
 function render() {
-  const info = moodInfo(state.mood);
-  const done = completedTaskCount(state);
-
   $("pet-name").textContent = state.name;
-  $("mood-emoji").textContent = info.emoji;
-  $("mood-text").textContent = info.text;
 
   setStat("satiety", state.satiety);
   setStat("energy", state.energy);
   setStat("mood", state.mood);
 
   $("honey-value").textContent = state.honey;
-  $("honey-word").textContent = honeyWord(state.honey);
   $("streak-value").textContent = state.streak;
   $("streak-word").textContent = daysWord(state.streak);
-  $("honey-hint").textContent = done === TASKS.length
-    ? "Все задания выполнены! Можно обменять мёд на скидку"
-    : "Выполняй задания и обменивай мёд на скидки";
 
   renderTasks();
   renderDiscounts();
@@ -278,6 +267,13 @@ function goBack() {
   toast("Это демо-страница. Вернись в приложение.");
 }
 
+function toggleDiscounts() {
+  const section = $("discounts-section");
+  const toggle = $("discounts-toggle");
+  const collapsed = section.classList.toggle("is-collapsed");
+  toggle.setAttribute("aria-expanded", String(!collapsed));
+}
+
 saveState();
 render();
 
@@ -291,6 +287,7 @@ $("rename-input").addEventListener("keydown", (event) => {
 });
 $("pet-button").addEventListener("click", pet);
 $("feed-button").addEventListener("click", feed);
+$("discounts-toggle").addEventListener("click", toggleDiscounts);
 
 $("discounts-grid").addEventListener("click", (event) => {
   const button = event.target.closest("[data-buy]");
@@ -299,14 +296,17 @@ $("discounts-grid").addEventListener("click", (event) => {
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
+    if (!$("discounts-section").classList.contains("is-collapsed") &&
+        entries.some((entry) => entry.isIntersecting)) {
       markDiscountsVisited();
       observer.disconnect();
     }
   }, { threshold: 0.25 });
   observer.observe($("discounts-section"));
 } else {
-  markDiscountsVisited();
+  if (!$("discounts-section").classList.contains("is-collapsed")) {
+    markDiscountsVisited();
+  }
 }
 
 window.addEventListener("storage", (event) => {

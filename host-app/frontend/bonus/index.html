@@ -124,10 +124,12 @@
                 </button>
               </div>
             </div>
-            <span class="mood-chip" id="mood-chip">
-              <span class="mood-emoji" id="mood-emoji">😊</span>
-              <span id="mood-text">Счастлив и бодр</span>
-            </span>
+            <div class="hero-side">
+              <div class="honey-card" aria-label="Баланс бочонков мёда">
+                <span class="honey-icon"><svg class="icon"><use href="#icon-barrel"/></svg></span>
+                <strong class="honey-balance" id="honey-value">0</strong>
+              </div>
+            </div>
           </div>
 
           <div class="bear-scene" aria-hidden="true">
@@ -227,18 +229,16 @@
           </div>
         </section>
 
-        <section class="honey-card" aria-label="Бочонки мёда">
-          <span class="honey-icon"><svg class="icon"><use href="#icon-barrel"/></svg></span>
-          <div class="honey-copy">
-            <span class="honey-eyebrow">Бочонки мёда</span>
-            <div class="honey-balance">
-              <strong id="honey-value">0</strong>
-              <span id="honey-word">бочонков</span>
-            </div>
-            <span class="honey-hint" id="honey-hint">Выполняй задания и обменивай мёд на скидки</span>
-          </div>
-          <span class="honey-badge" id="tasks-badge">0 / 4</span>
-        </section>
+        <div class="action-row">
+          <button class="action-button action-pet" id="pet-button" type="button">
+            <svg class="icon"><use href="#icon-paw"/></svg>
+            Погладить
+          </button>
+          <button class="action-button action-feed" id="feed-button" type="button">
+            <svg class="icon"><use href="#icon-apple"/></svg>
+            Покормить
+          </button>
+        </div>
 
         <section class="tasks-panel panel" id="tasks-section" aria-label="Задания дня">
           <div class="tasks-head">
@@ -251,23 +251,15 @@
           <div class="task-list" id="task-list"></div>
         </section>
 
-        <div class="action-row">
-          <button class="action-button action-pet" id="pet-button" type="button">
-            <svg class="icon"><use href="#icon-paw"/></svg>
-            Погладить
-          </button>
-          <button class="action-button action-feed" id="feed-button" type="button">
-            <svg class="icon"><use href="#icon-apple"/></svg>
-            Покормить
-          </button>
-        </div>
-
-        <section class="discounts-section" id="discounts-section" aria-labelledby="discounts-title">
+        <section class="discounts-section is-collapsed" id="discounts-section" aria-labelledby="discounts-title">
           <div class="section-heading">
-            <div>
+            <button class="section-heading-toggle" id="discounts-toggle" type="button" aria-expanded="false" aria-controls="discounts-grid">
+              <span>
               <span class="eyebrow">Обменяй мёд</span>
               <h2 id="discounts-title">Скидки за мёд</h2>
-            </div>
+              </span>
+              <svg class="section-chevron" aria-hidden="true"><use href="#icon-back"/></svg>
+            </button>
             <span class="section-tag">3 предложения</span>
           </div>
           <p class="section-description">Копи бочонки мёда за задания и выбирай скидку. Твоя серия: <strong class="streak-current"><span id="streak-value">0</span> <span id="streak-word">дней</span></strong>.</p>
