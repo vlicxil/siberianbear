@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f4f6">
-  <meta name="description" content="Страница бонусов и ежедневных наград для приложения Сибирского медведя">
-  <title>Бонусы — Клуб медведя</title>
+  <meta name="theme-color" content="#eaf5fc">
+  <meta name="description" content="Мой медвежонок Тайга — ежедневная забота и задания в приложении Сибирского медведя">
+  <title>Мой медвежонок — Тайга</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -23,25 +26,65 @@
       <ellipse class="bear-nose" cx="32" cy="40.5" rx="3.6" ry="2.7"/>
       <path class="bear-mouth" d="M32 43.2 L32 46.2 M32 46.2 Q28 49.2 25 46.6 M32 46.2 Q36 49.2 39 46.6"/>
     </symbol>
-
     <symbol id="icon-back" viewBox="0 0 24 24">
       <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="icon-clock" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M12 7.2V12l3.2 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <symbol id="icon-pencil" viewBox="0 0 24 24">
+      <path d="M4 20h4l10.6-10.6a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M13.8 6.2l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
-    <symbol id="icon-wheel" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M12 3.6v16.8M3.6 12h16.8M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+    <symbol id="icon-paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="15.2" rx="5.4" ry="4.2" fill="currentColor"/>
+      <ellipse cx="6.3" cy="10.4" rx="2.1" ry="2.8" fill="currentColor" transform="rotate(-20 6.3 10.4)"/>
+      <ellipse cx="10.4" cy="7.1" rx="2.1" ry="2.9" fill="currentColor" transform="rotate(-5 10.4 7.1)"/>
+      <ellipse cx="14.7" cy="7.2" rx="2.1" ry="2.9" fill="currentColor" transform="rotate(8 14.7 7.2)"/>
+      <ellipse cx="18.3" cy="10.8" rx="2.1" ry="2.8" fill="currentColor" transform="rotate(24 18.3 10.8)"/>
     </symbol>
-    <symbol id="icon-gift" viewBox="0 0 24 24">
-      <rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M3.5 9h17M12 9v11M12 9c-2.6 0-4.6-1.4-4.6-3.2S9.4 4 12 6.2C14.6 4 16.6 4 16.6 5.8S14.6 9 12 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <path d="M12 7.4c1.3-2 3.5-2.3 5.2-1 2.4 1.9 2.1 6.1.3 9.2-1.4 2.4-3.1 3.8-5.5 3.8s-4.1-1.4-5.5-3.8c-1.8-3.1-2.1-7.3.3-9.2 1.7-1.3 3.9-1 5.2 1Z" fill="currentColor"/>
+      <path d="M12 7.4c0-2.2 1-3.7 3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12.2 5.6c1.6-1.4 3.3-1.4 4.7-.2-1.1 1.7-2.8 2.2-4.7 1.3Z" fill="currentColor"/>
     </symbol>
-    <symbol id="icon-chevron" viewBox="0 0 24 24">
-      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <symbol id="icon-food" viewBox="0 0 24 24">
+      <path d="M7 3v7M9.5 3v7M7 6.2h2.5M8.2 10v10M16.5 3c-1.7 1-2.6 2.8-2.6 5.1 0 2 .8 3.2 2.6 3.5V20M16.5 3v11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13.4 2 5.5 13.2h5.2L9.8 22l8.7-11.8h-5.5L13.4 2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="8.8" cy="10" r="1.15" fill="currentColor"/>
+      <circle cx="15.2" cy="10" r="1.15" fill="currentColor"/>
+      <path d="M8.2 14.1c1.3 1.8 3 2.7 3.8 2.7s2.5-.9 3.8-2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-barrel" viewBox="0 0 24 24">
+      <path d="M8 3.5h8c1.2 0 2 .9 2 2.1v12.8c0 1.2-.8 2.1-2 2.1H8c-1.2 0-2-.9-2-2.1V5.6c0-1.2.8-2.1 2-2.1Z" fill="#d9902f"/>
+      <path d="M6 8h12M6 16h12" stroke="#8a4b12" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M9 4v16M15 4v16" stroke="#ffe6ad" stroke-width="1.3" opacity=".8"/>
+      <ellipse cx="12" cy="5.2" rx="4" ry="1.5" fill="#f8d98c"/>
+    </symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24">
+      <path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 7v2M12 11v2M12 15v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 3"/>
+    </symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24">
+      <path d="M3.5 9.2a14 14 0 0 1 17 0M6.8 12.7a9 9 0 0 1 10.4 0M10 16.1a4 4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="19.2" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="12" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m15 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.2 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2S4.7 15.6 2.8 11.2c-1.2-2.8.7-6 4-6 2 0 3.2 1 5.2 3.1 2-2.1 3.2-3.1 5.2-3.1 3.3 0 5.2 3.2 4 6-1.9 4.4-9.2 9-9.2 9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#f4b740"/>
+      <circle cx="12" cy="12" r="6.4" fill="none" stroke="#fff4c8" stroke-width="1.5" opacity=".85"/>
+      <path d="M12 7.6c-1.4 0-2.5.8-2.5 2 0 1.2 1 2 2.5 2s2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.3-1.3M12 6.4v11.2" fill="none" stroke="#fff7df" stroke-width="1.5" stroke-linecap="round"/>
     </symbol>
   </svg>
 
@@ -52,184 +95,201 @@
       </button>
       <div class="page-heading">
         <span>Сибирский медведь</span>
-        <h1>Бонусы</h1>
+        <h1>Мой медвежонок</h1>
       </div>
-      <span class="brand-badge" aria-label="Клуб бонусов Сибирского медведя">
+      <span class="brand-badge" aria-label="Мой медвежонок Тайга">
         <svg viewBox="0 0 64 64"><use href="#bear-mark"/></svg>
       </span>
     </header>
 
     <main class="app-main">
       <div class="screen-body">
-        <section class="profile-strip panel" aria-label="Профиль участника">
-          <span class="avatar" data-user-avatar>А</span>
-          <div class="profile-copy">
-            <strong>Договор № 08088</strong>
-            <span data-user-name>Артем</span>
+        <section class="hero-card" aria-label="Мой медвежонок Тайга">
+          <div class="hero-sky" aria-hidden="true">
+            <span class="sky-star sky-star-1">✦</span>
+            <span class="sky-star sky-star-2">✦</span>
+            <span class="sky-star sky-star-3">·</span>
+            <svg class="sky-paw sky-paw-1" viewBox="0 0 24 24"><use href="#icon-paw"/></svg>
+            <svg class="sky-paw sky-paw-2" viewBox="0 0 24 24"><use href="#icon-paw"/></svg>
+            <span class="sky-paw sky-paw-3">🐾</span>
           </div>
-          <span class="club-chip">Следопыт</span>
-        </section>
 
-        <section class="balance-block" aria-label="Бонусный баланс">
-          <div class="balance-row">
+          <div class="hero-heading">
             <div>
-              <span class="balance-label">Бонусный баланс</span>
-              <div class="balance-value"><strong id="points-value">120</strong><span>баллов</span></div>
+              <span class="hero-eyebrow">Мой медвежонок</span>
+              <div class="hero-name-row">
+                <h2 id="pet-name">Тайга</h2>
+                <button class="name-edit" id="rename-button" type="button" aria-label="Переименовать медвежонка">
+                  <svg class="icon"><use href="#icon-pencil"/></svg>
+                </button>
+              </div>
             </div>
-            <button class="pill-button" id="claim-button" type="button">Забрать +50</button>
+            <span class="mood-chip" id="mood-chip">
+              <span class="mood-emoji" id="mood-emoji">😊</span>
+              <span id="mood-text">Счастлив и бодр</span>
+            </span>
           </div>
-          <p class="balance-note" id="claim-note">Ежедневная награда доступна сегодня</p>
+
+          <div class="bear-scene" aria-hidden="true">
+            <svg viewBox="0 0 360 300" fill="none">
+              <defs>
+                <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8e5c8"/>
+                  <stop offset=".55" stop-color="#edc99c"/>
+                  <stop offset="1" stop-color="#d9a168"/>
+                </linearGradient>
+                <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c18a5b"/>
+                  <stop offset=".55" stop-color="#965d33"/>
+                  <stop offset="1" stop-color="#6d3f22"/>
+                </linearGradient>
+                <linearGradient id="furLight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d6a06e"/>
+                  <stop offset="1" stop-color="#a76b3e"/>
+                </linearGradient>
+                <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9fc9ee"/>
+                  <stop offset="1" stop-color="#6da4d8"/>
+                </linearGradient>
+                <radialGradient id="blush" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#ef8d84" stop-opacity=".7"/>
+                  <stop offset="1" stop-color="#ef8d84" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect width="360" height="300" fill="url(#room)"/>
+              <rect x="18" y="18" width="96" height="154" rx="10" fill="#8ec9e8"/>
+              <rect x="26" y="26" width="80" height="138" rx="6" fill="#c6ecff"/>
+              <path d="M26 82h80M66 26v138" stroke="#fff" stroke-width="4" opacity=".6"/>
+              <rect x="10" y="10" width="112" height="170" rx="14" stroke="#9b6336" stroke-width="9"/>
+              <path d="M16 31c18 13 22 53 4 132" fill="#5e9ed4" opacity=".7"/>
+              <path d="M276 10v182M306 10v182M336 10v182" stroke="#7b4a27" stroke-width="3" opacity=".45"/>
+              <rect x="252" y="8" width="96" height="192" rx="14" fill="#8a562d"/>
+              <rect x="262" y="18" width="76" height="172" rx="10" fill="#a76b3a"/>
+              <path d="M276 28v152M300 28v152M324 28v152" stroke="#7a4a26" stroke-width="3" opacity=".5"/>
+              <rect x="24" y="218" width="312" height="82" rx="20" fill="#7a4a26"/>
+              <ellipse cx="178" cy="211" rx="114" ry="47" fill="#cfe6f7"/>
+              <ellipse cx="178" cy="206" rx="103" ry="39" fill="#eaf6ff"/>
+
+              <ellipse cx="178" cy="242" rx="90" ry="78" fill="#7d4b29"/>
+              <circle cx="124" cy="92" r="27" fill="#8f5a32"/>
+              <circle cx="232" cy="92" r="27" fill="#8f5a32"/>
+              <circle cx="124" cy="92" r="15" fill="#6b3f1d"/>
+              <circle cx="232" cy="92" r="15" fill="#6b3f1d"/>
+              <ellipse cx="178" cy="145" rx="70" ry="65" fill="url(#fur)"/>
+              <ellipse cx="158" cy="117" rx="29" ry="20" fill="#d49a65" opacity=".3"/>
+              <ellipse cx="178" cy="166" rx="37" ry="28" fill="url(#furLight)"/>
+              <ellipse cx="178" cy="159" rx="12" ry="8" fill="#3a2412"/>
+              <path d="M178 166v7M178 173c-4 5-9 5-12 1M178 173c4 5 9 5 12 1" stroke="#3a2412" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="153" cy="137" rx="7" ry="9" fill="#2a1a10"/>
+              <ellipse cx="203" cy="137" rx="7" ry="9" fill="#2a1a10"/>
+              <circle cx="155" cy="134" r="2.4" fill="#fff"/>
+              <circle cx="205" cy="134" r="2.4" fill="#fff"/>
+              <ellipse cx="136" cy="162" rx="16" ry="11" fill="url(#blush)"/>
+              <ellipse cx="220" cy="162" rx="16" ry="11" fill="url(#blush)"/>
+
+              <path d="M55 244c38-17 84-21 122-17 41 4 79 13 110 27v48H55v-58Z" fill="url(#blanket)"/>
+              <path d="M55 252c41-14 83-18 122-14 41 4 79 13 110 25" stroke="#e3f2ff" stroke-width="7" opacity=".8"/>
+              <path d="M70 243v59M102 239v63M134 236v66M166 235v67M198 236v66M230 239v63M262 243v59M294 249v53" stroke="#7fb7e8" stroke-width="7" opacity=".55"/>
+              <path d="M55 274h268M55 291h268" stroke="#7fb7e8" stroke-width="6" opacity=".4"/>
+              <ellipse cx="117" cy="252" rx="28" ry="18" fill="#8f5a32" transform="rotate(-12 117 252)"/>
+              <ellipse cx="239" cy="252" rx="28" ry="18" fill="#8f5a32" transform="rotate(12 239 252)"/>
+              <path d="M106 251h22M228 251h22" stroke="#6b3f1d" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+
+              <path d="M288 70c-7-9-20-2-15 8 4 7 15 13 15 13s11-6 15-13c5-10-8-17-15-8Z" fill="#f47b8b"/>
+              <path d="M265 88c-4-6-12-1-9 5 2 4 9 8 9 8s7-4 9-8c3-6-5-11-9-5Z" fill="#f9a6b1" opacity=".8"/>
+              <path d="M314 54l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.8L314 54Z" fill="#fff3a8"/>
+              <path d="M54 94l1.8 3.7 4.1.6-3 2.9.7 4.1-3.6-1.9-3.6 1.9.7-4.1-3-2.9 4.1-.6L54 94Z" fill="#fff6c9" opacity=".9"/>
+              <circle cx="88" cy="132" r="2.2" fill="#fff" opacity=".8"/>
+              <circle cx="326" cy="136" r="2.6" fill="#fff" opacity=".7"/>
+            </svg>
+          </div>
         </section>
 
-        <button class="banner banner-orange" id="tariff-banner" type="button">
-          <span class="banner-copy">
-            <small>Тариф</small>
-            <strong>200 Мбит/с</strong>
-            <em>GPON · Интернет и ТВ</em>
-          </span>
-          <svg class="banner-art" viewBox="0 0 160 160" aria-hidden="true">
-            <defs>
-              <radialGradient id="globeFill" cx="35%" cy="28%" r="78%">
-                <stop offset="0" stop-color="#ffe1a3"/>
-                <stop offset=".45" stop-color="#ffb43d"/>
-                <stop offset="1" stop-color="#e86f00"/>
-              </radialGradient>
-            </defs>
-            <circle cx="92" cy="84" r="64" fill="url(#globeFill)"/>
-            <path d="M55 62c14-12 30-12 42-3-7 8-4 16 9 19-9 13-26 18-39 10-9-6-14-17-12-26Z" fill="#ffd489" opacity=".5"/>
-            <path d="M105 41c9 6 15 15 17 25-8-4-16-4-22 1 3-8 5-17 5-26Z" fill="#ffe3ad" opacity=".45"/>
-            <circle cx="73" cy="58" r="7" fill="#ffe9c2" opacity=".4"/>
-            <path d="M40 121c22 9 55 10 88 1" fill="none" stroke="#ffd9a0" stroke-width="3" opacity=".35" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <section class="panel stats-card" aria-label="Состояние медвежонка">
+          <div class="stat-row">
+            <span class="stat-icon stat-food"><svg class="icon"><use href="#icon-food"/></svg></span>
+            <span class="stat-label">Сытость</span>
+            <span class="stat-track"><span class="stat-fill" id="satiety-bar" style="width:85%"></span></span>
+            <strong class="stat-value" id="satiety-value">85%</strong>
+          </div>
+          <div class="stat-row">
+            <span class="stat-icon stat-energy"><svg class="icon"><use href="#icon-bolt"/></svg></span>
+            <span class="stat-label">Энергия</span>
+            <span class="stat-track"><span class="stat-fill" id="energy-bar" style="width:70%"></span></span>
+            <strong class="stat-value" id="energy-value">70%</strong>
+          </div>
+          <div class="stat-row">
+            <span class="stat-icon stat-mood"><svg class="icon"><use href="#icon-smile"/></svg></span>
+            <span class="stat-label">Настроение</span>
+            <span class="stat-track"><span class="stat-fill" id="mood-bar" style="width:95%"></span></span>
+            <strong class="stat-value" id="mood-value">95%</strong>
+          </div>
+        </section>
 
-        <button class="banner banner-blue" id="camera-banner" type="button">
-          <span class="banner-copy">
-            <small>Всегда на страже</small>
-            <strong>ДОЗОР</strong>
-            <em>Умное видеонаблюдение</em>
-          </span>
-          <svg class="banner-art banner-art-camera" viewBox="0 0 180 160" aria-hidden="true">
-            <defs>
-              <linearGradient id="cameraBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#8fe3ff"/>
-                <stop offset=".5" stop-color="#38bdf8"/>
-                <stop offset="1" stop-color="#0284c7"/>
-              </linearGradient>
-              <radialGradient id="cameraLens" cx="35%" cy="30%" r="80%">
-                <stop offset="0" stop-color="#bae6fd"/>
-                <stop offset=".55" stop-color="#0ea5e9"/>
-                <stop offset="1" stop-color="#075985"/>
-              </radialGradient>
-            </defs>
-            <rect x="44" y="46" width="86" height="56" rx="16" fill="url(#cameraBody)"/>
-            <rect x="52" y="53" width="52" height="12" rx="6" fill="#bff0ff" opacity=".45"/>
-            <circle cx="124" cy="74" r="25" fill="#075985"/>
-            <circle cx="124" cy="74" r="18" fill="#0c4a6e"/>
-            <circle cx="124" cy="74" r="11" fill="url(#cameraLens)"/>
-            <circle cx="119" cy="69" r="4" fill="#e0f7ff" opacity=".8"/>
-            <rect x="74" y="101" width="30" height="18" rx="6" fill="#0284c7"/>
-            <rect x="58" y="117" width="62" height="10" rx="5" fill="#0369a1"/>
-            <path d="M44 62h-8a6 6 0 0 0-6 6v8" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-          </svg>
-        </button>
+        <section class="honey-card" aria-label="Бочонки мёда">
+          <span class="honey-icon"><svg class="icon"><use href="#icon-barrel"/></svg></span>
+          <div class="honey-copy">
+            <span class="honey-eyebrow">Бочонки мёда</span>
+            <div class="honey-balance">
+              <strong id="honey-value">0</strong>
+              <span id="honey-word">бочонков</span>
+            </div>
+            <span class="honey-hint" id="honey-hint">Выполняй задания и обменивай мёд на скидки</span>
+          </div>
+          <span class="honey-badge" id="tasks-badge">0 / 4</span>
+        </section>
 
-        <nav class="quick-menu panel" aria-label="Разделы страницы">
-          <button class="menu-row" type="button" data-scroll="streak-section">
-            <span class="menu-icon"><svg class="icon"><use href="#icon-clock"/></svg></span>
-            <span class="menu-label">Награды за серию<small class="menu-sub">Бонусы за регулярные входы</small></span>
-            <svg class="chevron"><use href="#icon-chevron"/></svg>
+        <section class="tasks-panel panel" id="tasks-section" aria-label="Задания дня">
+          <div class="tasks-head">
+            <div>
+              <span class="eyebrow">Ежедневные задания</span>
+              <h2>Задания дня</h2>
+            </div>
+            <span class="tasks-progress" id="tasks-progress">0 / 4</span>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </section>
+
+        <div class="action-row">
+          <button class="action-button action-pet" id="pet-button" type="button">
+            <svg class="icon"><use href="#icon-paw"/></svg>
+            Погладить
           </button>
-          <button class="menu-row" type="button" data-scroll="roulette-section">
-            <span class="menu-icon"><svg class="icon"><use href="#icon-wheel"/></svg></span>
-            <span class="menu-label">Рулетка бонусов<small class="menu-sub">Одна попытка в день</small></span>
-            <svg class="chevron"><use href="#icon-chevron"/></svg>
+          <button class="action-button action-feed" id="feed-button" type="button">
+            <svg class="icon"><use href="#icon-apple"/></svg>
+            Покормить
           </button>
-          <button class="menu-row" type="button" data-scroll="rewards-section">
-            <span class="menu-icon"><svg class="icon"><use href="#icon-gift"/></svg></span>
-            <span class="menu-label">Витрина бонусов<small class="menu-sub">Обменяй баллы на подарки</small></span>
-            <svg class="chevron"><use href="#icon-chevron"/></svg>
-          </button>
-        </nav>
+        </div>
 
-        <section class="panel section-card" id="streak-section" aria-label="Награды за серию входов">
+        <section class="discounts-section" id="discounts-section" aria-labelledby="discounts-title">
           <div class="section-heading">
-            <div><p class="eyebrow">Привычка</p><h2>Награды за серию</h2></div>
-            <span class="tag" id="streak-tag">3 дня</span>
-          </div>
-          <div class="streak-track" id="streak-track" aria-hidden="true"></div>
-          <p class="streak-hint" id="streak-hint"></p>
-          <div class="streak-rewards" id="streak-rewards"></div>
-        </section>
-
-        <section class="panel section-card calendar-section" id="calendar-section">
-          <div class="section-heading">
-            <div><p class="eyebrow">Регулярность</p><h2>Календарь</h2></div>
-            <span class="month-label" id="month-label"></span>
-          </div>
-          <div class="weekdays" aria-hidden="true"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
-          <div class="calendar" id="calendar" aria-label="Календарь посещений"></div>
-          <div class="legend"><span><i class="legend-dot checked"></i>Награда получена</span><span><i class="legend-dot current"></i>Сегодня</span></div>
-        </section>
-
-        <section class="panel section-card game-card" id="game-section">
-          <div class="section-heading">
-            <div><p class="eyebrow">Бонус дня</p><h2>Лесная находка</h2></div>
-            <span class="tag">1 попытка</span>
-          </div>
-          <p class="section-description">Найди одну из наград дня. Попытка доступна один раз в сутки.</p>
-          <div class="find-area">
-            <div class="find-cards" id="find-cards">
-              <button class="find-card" data-index="0" aria-label="Открыть первую карточку"><span>?</span></button>
-              <button class="find-card" data-index="1" aria-label="Открыть вторую карточку"><span>?</span></button>
-              <button class="find-card" data-index="2" aria-label="Открыть третью карточку"><span>?</span></button>
+            <div>
+              <span class="eyebrow">Обменяй мёд</span>
+              <h2 id="discounts-title">Скидки за мёд</h2>
             </div>
-            <p class="game-result" id="game-result" aria-live="polite">Выбери одну карточку</p>
+            <span class="section-tag">3 предложения</span>
           </div>
+          <p class="section-description">Копи бочонки мёда за задания и выбирай скидку. Твоя серия: <strong class="streak-current"><span id="streak-value">0</span> <span id="streak-word">дней</span></strong>.</p>
+          <div class="discounts-grid" id="discounts-grid"></div>
         </section>
 
-        <section class="panel section-card roulette-section" id="roulette-section">
-          <div class="section-heading">
-            <div><p class="eyebrow">Испытай удачу</p><h2>Рулетка бонусов</h2></div>
-            <span class="tag" id="roulette-tag">1 попытка</span>
-          </div>
-          <div class="roulette-layout">
-            <div class="roulette-wrap">
-              <span class="roulette-pointer" aria-hidden="true"></span>
-              <div class="roulette-wheel" id="roulette-wheel" aria-hidden="true"></div>
-              <span class="roulette-hub" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#bear-mark"/></svg></span>
-            </div>
-            <div class="roulette-info">
-              <p class="roulette-description">Крути колесо раз в день и забирай баллы. Приз определяется случайно.</p>
-              <p class="roulette-result" id="roulette-result" aria-live="polite">Испытай удачу</p>
-              <button class="button button-primary" id="roulette-button" type="button">Крутить</button>
-              <p class="button-note" id="roulette-note">1 попытка в день</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="promos-section">
-          <div class="section-heading">
-            <div><p class="eyebrow">Только для абонентов</p><h2>Акции</h2></div>
-            <span class="tag">Демо</span>
-          </div>
-          <div class="promos-grid" id="promos-grid" data-promos></div>
-        </section>
-
-        <section class="panel section-card" id="rewards-section">
-          <div class="section-heading">
-            <div><p class="eyebrow">Твои баллы — твои возможности</p><h2>Витрина бонусов</h2></div>
-            <span class="tag">Демо-каталог</span>
-          </div>
-          <div class="rewards-grid" id="rewards-grid"></div>
-        </section>
-
-        <p class="page-note">Демонстрационный прототип. Баллы и бонусы тестовые.</p>
+        <p class="page-note">Тайга живёт в демо-режиме. Прогресс сохраняется на этом устройстве.</p>
       </div>
     </main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="rename-dialog" id="rename-dialog" hidden>
+    <div class="rename-dialog-card" role="dialog" aria-modal="true" aria-labelledby="rename-dialog-title">
+      <h2 id="rename-dialog-title">Имя медвежонка</h2>
+      <input id="rename-input" type="text" maxlength="18" autocomplete="off" placeholder="Например, Тайга">
+      <div class="rename-dialog-actions">
+        <button id="rename-cancel" type="button">Отмена</button>
+        <button id="rename-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

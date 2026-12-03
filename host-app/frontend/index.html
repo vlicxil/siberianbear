@@ -82,15 +82,15 @@
                 </svg>
               </span>
               <span class="bonus-widget-copy">
-                <span class="bonus-widget-eyebrow">Клуб медведя</span>
-                <span class="bonus-widget-title">Бонусы за вход</span>
-                <span class="bonus-widget-sub" id="bonusWidgetSub">Награда дня доступна</span>
+                <span class="bonus-widget-eyebrow">Тамагочи</span>
+                <span class="bonus-widget-title">Мой медвежонок</span>
+                <span class="bonus-widget-sub" id="bonusWidgetSub">Тайга ждёт тебя</span>
               </span>
-              <span class="bonus-widget-points"><strong id="bonusWidgetPoints">120</strong><span>Б</span></span>
+              <span class="bonus-widget-points"><strong id="bonusWidgetPoints">0</strong><span>боч.</span></span>
             </span>
             <span class="bonus-widget-bottom">
-              <span class="bonus-widget-stat"><strong id="bonusWidgetStreak">3 дня</strong><span>серия</span></span>
-              <span class="bonus-widget-stat"><strong id="bonusWidgetReward">+50 Б</strong><span>за вход</span></span>
+              <span class="bonus-widget-stat"><strong id="bonusWidgetStreak">95%</strong><span>настроение</span></span>
+              <span class="bonus-widget-stat"><strong id="bonusWidgetReward">0/4</strong><span>задания</span></span>
               <span class="bonus-widget-cta">Открыть
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
               </span>
@@ -158,7 +158,7 @@
                 <span class="tile-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1273E8" stroke-width="2.2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
                 </span>
-                <span class="tile-badge" id="serviceTileBadge">+50 Б</span>
+                <span class="tile-badge" id="serviceTileBadge">0/4</span>
               </div>
               <svg class="tile-art" width="78" height="78" viewBox="0 0 82 82" fill="none" aria-hidden="true">
                 <circle cx="41" cy="41" r="34" fill="#FFFFFF" fill-opacity="0.18"/>
@@ -169,7 +169,7 @@
                 <circle cx="41" cy="41" r="10" fill="#FFFFFF"/>
                 <circle cx="41" cy="41" r="5" fill="#1273E8"/>
               </svg>
-              <span class="tile-title">Бонусы и рулетка</span>
+              <span class="tile-title">Мой медвежонок</span>
             </button>
 
             <button class="tile tile-sky" type="button" data-stub="Облачное видеонаблюдение Дозор">
@@ -210,9 +210,9 @@
         <section class="host-tab" data-host-tab="news">
           <h1 class="page-h1">Новости</h1>
           <div class="card">
-            <h3 class="news-title">Новые бонусы за ежедневный вход</h3>
-            <p class="card-sub">Заходите в приложение каждый день, копите баллы и крутите колесо призов.</p>
-            <button class="btn btn-primary btn-sm" style="margin-top:12px" type="button" data-open-mvp>Открыть бонусы</button>
+            <h3 class="news-title">Тайга ждёт тебя в приложении</h3>
+            <p class="card-sub">Погладь, покорми и выполни задания дня — за заботу Тайга подарит бочонки мёда.</p>
+            <button class="btn btn-primary btn-sm" style="margin-top:12px" type="button" data-open-mvp>Открыть медвежонка</button>
           </div>
           <div class="card">
             <h3 class="news-title">Видеонаблюдение Дозор</h3>
@@ -227,7 +227,7 @@
               <span class="menu-icon is-orange">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
               </span>
-              <span class="menu-title">Бонусы и призы</span>
+              <span class="menu-title">Мой медвежонок</span>
               <span class="chevron">›</span>
             </button>
             <button class="menu-row" type="button" data-stub="О проекте">
@@ -241,7 +241,7 @@
         </section>
       </main>
 
-      <button class="floating-tab" id="floatingBonusTab" type="button" data-open-mvp aria-label="Открыть бонусы">
+      <button class="floating-tab" id="floatingBonusTab" type="button" data-open-mvp aria-label="Открыть моего медвежонка">
         <span class="floating-icon" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <circle cx="15" cy="15" r="10" fill="#F2C58A"/>
@@ -256,8 +256,8 @@
           </svg>
         </span>
         <span class="floating-text">
-          <strong id="floatingBonusMain">+50 Б</strong>
-          <span id="floatingBonusSub">За вход</span>
+          <strong id="floatingBonusMain">Тайга</strong>
+          <span id="floatingBonusSub">Погладить</span>
         </span>
         <span class="floating-dot" id="floatingBonusDot"></span>
       </button>
@@ -288,10 +288,10 @@
     </div>
 
     <div class="mvp-app" id="mvpApp" hidden>
-      <iframe id="mvpFrame" title="Бонусы — Клуб медведя"></iframe>
+      <iframe id="mvpFrame" title="Мой медвежонок — Тайга"></iframe>
       <div class="mvp-loading" id="mvpLoading">
         <span class="mvp-spinner" aria-hidden="true"></span>
-        Загружаем бонусы…
+        Загружаем медвежонка…
       </div>
     </div>
   </div>

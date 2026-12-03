@@ -1,8 +1,22 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const BONUS_KEY = 'siberian-bear-demo-v1';
-  const BONUS_DEFAULT = { points: 120, streak: 3, lastClaimDate: null };
+  const PET_KEY = 'siberian-bear-tamagotchi-v1';
+  const PET_TASKS = ['pet', 'feed', 'discounts', 'care'];
+  const PET_DEFAULT = {
+    name: 'Тайга',
+    satiety: 85,
+    energy: 70,
+    mood: 95,
+    honey: 0,
+    tasks: { pet: null, feed: null, discounts: null, care: null },
+    discounts: { cinema: null, internet: null, camera: null },
+    lastVisitDate: null,
+    lastPetDate: null,
+    lastFeedDate: null
+  };
   let toastTimer = null;
+  let currentHostTab = 'home';
+  let bonusWidgetVisible = true;
 
   function toast(text) {
     const el = $('toast');
@@ -19,10 +33,15 @@
   }
 
   function setHostTab(name) {
+    currentHostTab = name;
     toggleGroup('data-host-tab', name);
     toggleGroup('data-host-nav', name);
-    $('floatingBonusTab').hidden = name !== 'home';
+    updateFloatingTab();
     $('hostScroll').scrollTop = 0;
+  }
+
+  function updateFloatingTab() {
+    $('floatingBonusTab').hidden = currentHostTab !== 'home' || bonusWidgetVisible;
   }
 
   function todayKey() {
@@ -30,41 +49,53 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  function pluralDays(n) {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${n} день`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} дня`;
-    return `${n} дней`;
-  }
-
-  function readBonusState() {
+  function readPetState() {
     try {
-      const raw = localStorage.getItem(BONUS_KEY);
-      if (!raw) return { ...BONUS_DEFAULT };
-      return { ...BONUS_DEFAULT, ...JSON.parse(raw) };
+      const raw = localStorage.getItem(PET_KEY);
+      if (!raw) return { ...PET_DEFAULT, tasks: { ...PET_DEFAULT.tasks }, discounts: { ...PET_DEFAULT.discounts } };
+      const parsed = JSON.parse(raw);
+      const tasks = { ...PET_DEFAULT.tasks, ...(parsed.tasks || {}) };
+      if (!parsed.tasks && parsed.taskClaimed) tasks.pet = parsed.taskDate || null;
+      return {
+        ...PET_DEFAULT,
+        ...parsed,
+        honey: Math.max(0, Math.round(Number(parsed.honey ?? parsed.mice) || 0)),
+        tasks,
+        discounts: { ...PET_DEFAULT.discounts, ...(parsed.discounts || {}) }
+      };
     } catch {
-      return { ...BONUS_DEFAULT };
+      return { ...PET_DEFAULT, tasks: { ...PET_DEFAULT.tasks }, discounts: { ...PET_DEFAULT.discounts } };
     }
   }
 
+  function honeyWord(count) {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'бочонок';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'бочонка';
+    return 'бочонков';
+  }
+
   function refreshBonusWidget() {
-    const st = readBonusState();
-    const points = Number.isFinite(st.points) ? st.points : BONUS_DEFAULT.points;
-    const streak = Number.isFinite(st.streak) ? st.streak : BONUS_DEFAULT.streak;
-    const claimed = st.lastClaimDate === todayKey();
+    const st = readPetState();
+    const name = typeof st.name === 'string' && st.name.trim() ? st.name.trim() : PET_DEFAULT.name;
+    const mood = Number.isFinite(st.mood) ? Math.round(st.mood) : PET_DEFAULT.mood;
+    const honey = Number.isFinite(st.honey) ? st.honey : 0;
+    const today = todayKey();
+    const done = PET_TASKS.filter((id) => st.tasks[id] === today).length;
+    const allDone = done === PET_TASKS.length;
 
-    $('bonusWidgetPoints').textContent = points;
-    $('bonusWidgetStreak').textContent = pluralDays(streak);
-    $('bonusWidgetSub').textContent = claimed ? 'Возвращайтесь завтра за наградой' : 'Награда дня доступна';
-    $('bonusWidgetReward').textContent = claimed ? 'Получено ✓' : '+50 Б';
+    $('bonusWidgetPoints').textContent = honey;
+    $('bonusWidgetStreak').textContent = `${mood}%`;
+    $('bonusWidgetReward').textContent = `${done}/${PET_TASKS.length}`;
+    $('bonusWidgetSub').textContent = allDone ? 'Все задания выполнены' : `${name} ждёт тебя`;
 
-    $('floatingBonusMain').textContent = claimed ? `${points} Б` : '+50 Б';
-    $('floatingBonusSub').textContent = claimed ? 'Бонусы' : 'За вход';
-    $('floatingBonusDot').hidden = claimed;
+    $('floatingBonusMain').textContent = allDone ? String(honey) : 'Тайга';
+    $('floatingBonusSub').textContent = allDone ? `${honeyWord(honey)} мёда` : 'Погладить';
+    $('floatingBonusDot').hidden = allDone;
 
-    $('serviceTileBadge').textContent = claimed ? `${points} Б` : '+50 Б';
-    $('servicesNavDot').hidden = claimed;
+    $('serviceTileBadge').textContent = allDone ? '✓' : `${done}/${PET_TASKS.length}`;
+    $('servicesNavDot').hidden = allDone;
   }
 
   function openMvp() {
@@ -120,23 +151,32 @@
 
     if ([
       'pageOpened',
-      'dailyRewardClaimed',
-      'streakRewardClaimed',
-      'miniGameCompleted',
-      'rouletteSpun',
-      'rewardRedeemed'
+      'taskCompleted',
+      'discountRedeemed',
+      'petPetted',
+      'petFed',
+      'petRenamed'
     ].includes(data.event)) {
       refreshBonusWidget();
     }
   });
 
   window.addEventListener('storage', (event) => {
-    if (event.key === BONUS_KEY) refreshBonusWidget();
+    if (event.key === PET_KEY) refreshBonusWidget();
   });
 
   document.addEventListener('DOMContentLoaded', () => {
     bind();
     refreshBonusWidget();
     setHostTab('home');
+
+    const widget = $('bonusWidget');
+    if (widget && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        bonusWidgetVisible = entry.isIntersecting;
+        updateFloatingTab();
+      }, { threshold: 0.45 });
+      observer.observe(widget);
+    }
   });
 })();

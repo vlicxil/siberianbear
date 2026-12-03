@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .user-name { font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .balance-row { padding: 2px 0; }
-.balance-sum { font-size: 31px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.balance-sum { font-size: 31px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .balance-sum span { color: #8c95a0; font-weight: 600; }
 .btn-orange-pill { height: 38px; padding: 0 22px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 14px; font-weight: 600; }
 
@@ -138,7 +138,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 }
 .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* Бонусы открываются как отдельная страница внутри приложения-хоста. */
+/* Тамагочи открывается как отдельная страница внутри приложения-хоста. */
 .bonus-widget {
   width: 100%;
   padding: 14px;
@@ -167,7 +167,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .bonus-widget-eyebrow { font-size: 11px; opacity: .8; }
 .bonus-widget-title { font-size: 17px; font-weight: 800; }
 .bonus-widget-sub { overflow: hidden; color: rgba(255,255,255,.82); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.bonus-widget-points { display: flex; align-items: baseline; gap: 2px; flex-shrink: 0; }
+.bonus-widget-points { display: flex; align-items: baseline; gap: 2px; flex-shrink: 0; white-space: nowrap; }
 .bonus-widget-points strong { font-size: 22px; }
 .bonus-widget-points span { font-size: 12px; font-weight: 700; }
 .bonus-widget-stat { display: flex; flex-direction: column; gap: 1px; min-width: 66px; }
@@ -205,6 +205,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 @keyframes mvp-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 380px) {
+  .balance-sum { font-size: 27px; }
+  .btn-orange-pill { height: 36px; padding: 0 17px; font-size: 13px; }
   .bonus-widget { padding: 12px; }
   .bonus-widget-bear { width: 43px; height: 43px; border-radius: 14px; }
   .bonus-widget-title { font-size: 15px; }
