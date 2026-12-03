@@ -1,13 +1,13 @@
 :root {
-  --bg: #eaf4fb;
+  --bg: #eef4f7;
   --surface: #ffffff;
-  --ink: #33251b;
-  --sub: #7e8b99;
-  --blue: #2f80ed;
-  --blue-dark: #1c66c9;
-  --blue-soft: #eaf4ff;
-  --line: #e3edf7;
-  --shadow: 0 10px 26px rgba(38, 91, 133, 0.1);
+  --ink: #29333d;
+  --sub: #71808e;
+  --blue: #356fae;
+  --blue-dark: #275987;
+  --blue-soft: #edf4fa;
+  --line: #dbe5ed;
+  --shadow: 0 8px 22px rgba(38, 67, 88, 0.09);
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@ html, body { margin: 0; min-height: 100%; }
 body {
   display: flex;
   justify-content: center;
-  background: #e7eef5;
+  background: #e0e8ee;
   color: var(--ink);
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -40,15 +40,15 @@ button {
   overflow: hidden;
 }
 
-.bear-ear { fill: #8f5a32; }
-.bear-inner { fill: #6b3f1d; }
-.bear-head { fill: #a76b3e; }
-.bear-eye { fill: #2a1a10; }
-.bear-muzzle { fill: #d9a06b; }
-.bear-nose { fill: #3a2412; }
+.bear-ear { fill: #80512f; }
+.bear-inner { fill: #57331f; }
+.bear-head { fill: #925c37; }
+.bear-eye { fill: #261b14; }
+.bear-muzzle { fill: #c68d5a; }
+.bear-nose { fill: #2f2017; }
 .bear-mouth {
   fill: none;
-  stroke: #3a2412;
+  stroke: #2f2017;
   stroke-width: 1.8;
   stroke-linecap: round;
 }
@@ -66,8 +66,8 @@ button {
   min-height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 8% 6%, rgba(143, 214, 247, 0.28), transparent 24%),
-    radial-gradient(circle at 94% 22%, rgba(255, 221, 171, 0.32), transparent 22%),
+    radial-gradient(circle at 8% 6%, rgba(126, 181, 211, 0.2), transparent 24%),
+    radial-gradient(circle at 94% 22%, rgba(241, 205, 151, 0.2), transparent 22%),
     var(--bg);
   box-shadow: 0 0 0 1px rgba(44, 91, 130, 0.06), 0 24px 60px rgba(44, 91, 130, 0.18);
 }
@@ -145,7 +145,7 @@ button {
 
 .panel {
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -154,9 +154,9 @@ button {
   position: relative;
   overflow: hidden;
   padding: 18px 18px 0;
-  border-radius: 28px;
-  background: linear-gradient(180deg, #8fd6f7 0%, #c9ecff 46%, #f8e3c4 100%);
-  box-shadow: 0 12px 30px rgba(56, 132, 188, 0.2);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #86b0c7 0%, #c8dce2 46%, #eed8b7 100%);
+  box-shadow: 0 10px 24px rgba(56, 95, 119, 0.16);
 }
 
 .hero-sky {
@@ -293,7 +293,7 @@ button {
   display: block;
   height: 10px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 14px;
   background: #e9eef5;
 }
 
@@ -381,7 +381,7 @@ button {
 .section-tag {
   flex-shrink: 0;
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: 14px;
   background: #fff;
   color: #7e8b99;
   font-size: 9.5px;
@@ -551,7 +551,7 @@ button {
   justify-content: center;
   gap: 9px;
   height: 58px;
-  border-radius: 999px;
+  border-radius: 14px;
   color: #fff;
   font-size: 15px;
   font-weight: 800;
@@ -560,6 +560,22 @@ button {
 }
 
 .action-button .icon { width: 23px; height: 23px; }
+
+.action-button small {
+  min-width: 22px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.action-button:disabled {
+  cursor: default;
+  filter: grayscale(0.35);
+  opacity: 0.58;
+}
 
 .action-pet {
   background: linear-gradient(135deg, #3b9bf6, #2f80ed);
@@ -572,6 +588,114 @@ button {
 }
 
 .action-button:active { transform: scale(0.97); }
+
+.food-section { padding: 14px; }
+
+.food-section h2 {
+  margin: 2px 0 0;
+  color: #2f251d;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.food-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid #e3eef8;
+  border-radius: 15px;
+  background: #fbfdff;
+}
+
+.food-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.food-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff3dc;
+  color: #c8871c;
+}
+
+.food-fish .food-icon { background: #eaf4ff; color: #2f80ed; }
+.food-treat .food-icon { background: #fff0ef; color: #e26d66; }
+.food-icon .icon { width: 17px; height: 17px; }
+
+.food-copy { min-width: 0; }
+.food-copy strong,
+.food-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.food-copy strong { color: #2f251d; font-size: 11px; font-weight: 800; }
+.food-copy span { margin-top: 2px; color: #8a9ab0; font-size: 8.5px; }
+
+.food-stock {
+  margin-left: auto;
+  color: #657587;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.food-stats {
+  min-height: 25px;
+  color: #7e8b99;
+  font-size: 8.5px;
+  line-height: 1.35;
+}
+
+.food-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.food-buy,
+.food-feed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.food-buy {
+  background: #fff0c8;
+  color: #9a691d;
+}
+
+.food-feed {
+  background: #eaf4ff;
+  color: #2f80ed;
+}
+
+.food-buy:disabled,
+.food-feed:disabled {
+  cursor: default;
+  background: #eef2f6;
+  color: #a3afbc;
+}
 
 .discounts-section { display: flex; flex-direction: column; }
 
@@ -827,6 +951,9 @@ button {
   .task-row-reward { font-size: 10px; }
   .action-button { height: 54px; font-size: 14px; }
   .action-button .icon { width: 21px; height: 21px; }
+  .food-grid { gap: 6px; }
+  .food-card { padding: 8px 6px; }
+  .food-stats { font-size: 8px; }
   .discount-card { padding: 11px 12px 11px 15px; }
   .discount-icon { width: 32px; height: 32px; }
   .discount-copy strong { font-size: 14px; }
@@ -844,6 +971,9 @@ button {
   .task-row-reward { font-size: 9px; }
   .discount-card { padding-left: 14px; }
   .action-button { gap: 7px; font-size: 13px; }
+  .food-grid { grid-template-columns: 1fr; }
+  .food-card { padding: 9px; }
+  .food-actions { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,20 @@
 export const STORAGE_KEY = "siberian-bear-tamagotchi-v1";
+export const MAX_DAILY_ACTIONS = 3;
+
+export const FOODS = Object.freeze([
+  Object.freeze({ id: "berries", title: "Ягоды", note: "Лёгкий перекус", cost: 6, satiety: 10, energy: 2, mood: 3, icon: "berries" }),
+  Object.freeze({ id: "fish", title: "Рыбка", note: "Сытный обед", cost: 12, satiety: 20, energy: 8, mood: 4, icon: "fish" }),
+  Object.freeze({ id: "treat", title: "Лакомство", note: "Поднимает настроение", cost: 20, satiety: 12, energy: 15, mood: 10, icon: "treat" })
+]);
 
 export const TASKS = Object.freeze([
+  Object.freeze({ id: "login", title: "Войти 1 раз в день", note: "Первый вход за сегодня", reward: 10, icon: "login" }),
   Object.freeze({ id: "pet", title: "Погладь Тайгу", note: "Первое поглаживание за день", reward: 20, icon: "paw" }),
-  Object.freeze({ id: "feed", title: "Покорми Тайгу", note: "Угости малыша мёдом", reward: 10, icon: "apple" }),
+  Object.freeze({ id: "feed_berries", title: "Покорми ягодами", note: "Выбери ягоды в меню еды", reward: 10, icon: "berries" }),
+  Object.freeze({ id: "feed_fish", title: "Покорми рыбкой", note: "Выбери рыбку в меню еды", reward: 15, icon: "fish" }),
+  Object.freeze({ id: "feed_treat", title: "Угости лакомством", note: "Выбери лакомство в меню еды", reward: 20, icon: "treat" }),
   Object.freeze({ id: "discounts", title: "Загляни в скидки", note: "Открой раздел предложений", reward: 10, icon: "ticket" }),
-  Object.freeze({ id: "care", title: "Погладь и покорми", note: "Выполни обе заботы за день", reward: 10, icon: "heart" })
+  Object.freeze({ id: "care", title: "Позаботься о Тайге", note: "Погладь и покорми любым блюдом", reward: 10, icon: "heart" })
 ]);
 
 export const DISCOUNTS = Object.freeze([
@@ -14,7 +24,7 @@ export const DISCOUNTS = Object.freeze([
     tag: "Онлайн-кинотеатр",
     subtitle: "Скидка на фильм",
     label: "−20%",
-    cost: 250,
+    cost: 400,
     icon: "ticket",
     accent: "pink"
   }),
@@ -24,7 +34,7 @@ export const DISCOUNTS = Object.freeze([
     tag: "GPON",
     subtitle: "Скидка на подключение",
     label: "−15%",
-    cost: 300,
+    cost: 550,
     icon: "wifi",
     accent: "blue"
   }),
@@ -34,7 +44,7 @@ export const DISCOUNTS = Object.freeze([
     tag: "Дозор",
     subtitle: "Скидка на комплект",
     label: "−10%",
-    cost: 350,
+    cost: 700,
     icon: "camera",
     accent: "green"
   })
@@ -42,16 +52,20 @@ export const DISCOUNTS = Object.freeze([
 
 export const DEFAULT_STATE = Object.freeze({
   name: "Тайга",
-  satiety: 85,
-  energy: 70,
-  mood: 95,
+  satiety: 40,
+  energy: 35,
+  mood: 45,
   honey: 0,
   streak: 0,
-  tasks: Object.freeze({ pet: null, feed: null, discounts: null, care: null }),
+  tasks: Object.freeze({ login: null, pet: null, feed_berries: null, feed_fish: null, feed_treat: null, discounts: null, care: null }),
   discounts: Object.freeze({ cinema: null, internet: null, camera: null }),
+  food: Object.freeze({ berries: 0, fish: 0, treat: 0 }),
   lastVisitDate: null,
   lastPetDate: null,
-  lastFeedDate: null
+  lastFeedDate: null,
+  actionDate: null,
+  petUses: 0,
+  feedUses: 0
 });
 
 export function clamp(value, min, max) {
@@ -87,6 +101,7 @@ export function normalizeState(raw) {
   const source = raw && typeof raw === "object" ? raw : {};
   const rawTasks = source.tasks && typeof source.tasks === "object" ? source.tasks : {};
   const rawDiscounts = source.discounts && typeof source.discounts === "object" ? source.discounts : {};
+  const rawFood = source.food && typeof source.food === "object" ? source.food : {};
   const tasks = {};
 
   for (const task of TASKS) {
@@ -97,10 +112,18 @@ export function normalizeState(raw) {
   if (!tasks.pet && source.taskClaimed) {
     tasks.pet = dateOrNull(source.taskDate);
   }
+  if (source.taskClaimed && !tasks.feed_berries) {
+    tasks.feed_berries = dateOrNull(source.taskDate);
+  }
 
   const discounts = {};
   for (const discount of DISCOUNTS) {
     discounts[discount.id] = dateOrNull(rawDiscounts[discount.id]);
+  }
+
+  const food = {};
+  for (const item of FOODS) {
+    food[item.id] = Math.max(0, Math.round(numberOr(rawFood[item.id], 0)));
   }
 
   return {
@@ -114,9 +137,13 @@ export function normalizeState(raw) {
     streak: Math.max(0, Math.round(numberOr(source.streak, source.lastVisitDate ? 1 : 0))),
     tasks,
     discounts,
+    food,
     lastVisitDate: dateOrNull(source.lastVisitDate),
     lastPetDate: dateOrNull(source.lastPetDate),
-    lastFeedDate: dateOrNull(source.lastFeedDate)
+    lastFeedDate: dateOrNull(source.lastFeedDate),
+    actionDate: dateOrNull(source.actionDate),
+    petUses: Math.max(0, Math.min(MAX_DAILY_ACTIONS, Math.round(numberOr(source.petUses, 0)))),
+    feedUses: Math.max(0, Math.min(MAX_DAILY_ACTIONS, Math.round(numberOr(source.feedUses, 0))))
   };
 }
 
@@ -133,11 +160,17 @@ export function applyDailyState(state, today = todayKey()) {
   } else if (next.lastVisitDate !== today) {
     const missedDays = Math.max(1, daysBetween(next.lastVisitDate, today));
     const extraDays = Math.max(0, missedDays - 1);
-    next.satiety = clamp(next.satiety - Math.min(30, 5 + extraDays * 8), 20, 100);
-    next.energy = clamp(next.energy - Math.min(20, 4 + extraDays * 5), 20, 100);
-    next.mood = clamp(next.mood - Math.min(25, 3 + extraDays * 7), 20, 100);
+    next.satiety = clamp(next.satiety - Math.min(45, 12 + extraDays * 10), 10, 100);
+    next.energy = clamp(next.energy - Math.min(35, 10 + extraDays * 8), 10, 100);
+    next.mood = clamp(next.mood - Math.min(40, 9 + extraDays * 8), 10, 100);
     next.streak = missedDays === 1 ? (next.streak || 0) + 1 : 1;
     next.lastVisitDate = today;
+  }
+
+  if (next.actionDate !== today) {
+    next.actionDate = today;
+    next.petUses = 0;
+    next.feedUses = 0;
   }
 
   for (const task of TASKS) {
@@ -146,6 +179,12 @@ export function applyDailyState(state, today = todayKey()) {
 
   for (const discount of DISCOUNTS) {
     if (next.discounts[discount.id] !== today) next.discounts[discount.id] = null;
+  }
+
+  if (next.tasks.login !== today) {
+    const loginTask = TASKS.find((task) => task.id === "login");
+    next.tasks.login = today;
+    next.honey += loginTask.reward;
   }
 
   return next;
@@ -197,7 +236,8 @@ function completeTask(next, taskId, today, completed) {
 }
 
 function completeCareIfReady(next, today, completed) {
-  if (next.tasks.pet === today && next.tasks.feed === today) {
+  const fedToday = FOODS.some((food) => next.tasks[`feed_${food.id}`] === today);
+  if (next.tasks.pet === today && fedToday) {
     return completeTask(next, "care", today, completed);
   }
   return 0;
@@ -212,6 +252,12 @@ export function petState(state, today = todayKey()) {
   const completed = [];
   let earned = 0;
 
+  if (next.actionDate === today && next.petUses >= MAX_DAILY_ACTIONS) {
+    return { state: next, allowed: false, reason: "limit", completed, earned, wasHappy };
+  }
+
+  next.actionDate = today;
+  next.petUses = next.actionDate === state.actionDate ? next.petUses + 1 : 1;
   next.mood = clamp(next.mood + 8, 0, 100);
   next.energy = clamp(next.energy + 4, 0, 100);
   next.lastPetDate = today;
@@ -221,6 +267,7 @@ export function petState(state, today = todayKey()) {
 
   return {
     state: next,
+    allowed: true,
     completed,
     earned,
     taskCompleted: completed.includes("pet"),
@@ -228,32 +275,60 @@ export function petState(state, today = todayKey()) {
   };
 }
 
-export function feedState(state, today = todayKey()) {
+export function feedFoodState(state, foodId, today = todayKey()) {
   const next = {
     ...state,
-    tasks: { ...(state.tasks || {}) }
+    tasks: { ...(state.tasks || {}) },
+    food: { ...(state.food || {}) }
   };
-  const wasFull = next.satiety >= 100;
+  const food = FOODS.find((item) => item.id === foodId);
   const completed = [];
   let earned = 0;
 
-  if (wasFull) {
-    next.mood = clamp(next.mood + 2, 0, 100);
-  } else {
-    next.satiety = clamp(next.satiety + 15, 0, 100);
-    next.energy = clamp(next.energy + 6, 0, 100);
-    next.mood = clamp(next.mood + 4, 0, 100);
+  if (!food) {
+    return { state: next, allowed: false, reason: "unknown_food", fed: false, completed, earned };
   }
+  if (next.actionDate === today && next.feedUses >= MAX_DAILY_ACTIONS) {
+    return { state: next, allowed: false, reason: "limit", fed: false, completed, earned };
+  }
+  if (!next.food[foodId]) {
+    return { state: next, allowed: false, reason: "no_food", fed: false, completed, earned, food };
+  }
+
+  next.actionDate = today;
+  next.feedUses = next.actionDate === state.actionDate ? next.feedUses + 1 : 1;
+  next.food[foodId] -= 1;
+  next.satiety = clamp(next.satiety + food.satiety, 0, 100);
+  next.energy = clamp(next.energy + food.energy, 0, 100);
+  next.mood = clamp(next.mood + food.mood, 0, 100);
   next.lastFeedDate = today;
 
-  earned += completeTask(next, "feed", today, completed);
+  earned += completeTask(next, `feed_${food.id}`, today, completed);
   earned += completeCareIfReady(next, today, completed);
 
   return {
     state: next,
-    fed: !wasFull,
+    allowed: true,
+    fed: true,
     completed,
-    earned
+    earned,
+    food
+  };
+}
+
+export function buyFoodState(state, foodId) {
+  const food = FOODS.find((item) => item.id === foodId);
+  if (!food) return { ok: false, reason: "unknown_food", state };
+  if (state.honey < food.cost) return { ok: false, reason: "not_enough", state, food };
+
+  return {
+    ok: true,
+    food,
+    state: {
+      ...state,
+      honey: state.honey - food.cost,
+      food: { ...(state.food || {}), [food.id]: (state.food?.[food.id] || 0) + 1 }
+    }
   };
 }
 

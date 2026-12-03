@@ -1,14 +1,14 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const PET_KEY = 'siberian-bear-tamagotchi-v1';
-  const PET_TASKS = ['pet', 'feed', 'discounts', 'care'];
+  const PET_TASKS = ['login', 'pet', 'feed_berries', 'feed_fish', 'feed_treat', 'discounts', 'care'];
   const PET_DEFAULT = {
     name: 'Тайга',
-    satiety: 85,
-    energy: 70,
-    mood: 95,
+    satiety: 40,
+    energy: 35,
+    mood: 45,
     honey: 0,
-    tasks: { pet: null, feed: null, discounts: null, care: null },
+    tasks: { login: null, pet: null, feed_berries: null, feed_fish: null, feed_treat: null, discounts: null, care: null },
     discounts: { cinema: null, internet: null, camera: null },
     lastVisitDate: null,
     lastPetDate: null,
@@ -17,6 +17,11 @@
   let toastTimer = null;
   let currentHostTab = 'home';
   let bonusWidgetVisible = true;
+
+  if (new URLSearchParams(window.location.search).get('reset') === '1') {
+    localStorage.removeItem(PET_KEY);
+    window.history.replaceState({}, '', window.location.pathname);
+  }
 
   function toast(text) {
     const el = $('toast');
@@ -52,10 +57,16 @@
   function readPetState() {
     try {
       const raw = localStorage.getItem(PET_KEY);
-      if (!raw) return { ...PET_DEFAULT, tasks: { ...PET_DEFAULT.tasks }, discounts: { ...PET_DEFAULT.discounts } };
-      const parsed = JSON.parse(raw);
+      const parsed = raw ? JSON.parse(raw) : {};
       const tasks = { ...PET_DEFAULT.tasks, ...(parsed.tasks || {}) };
       if (!parsed.tasks && parsed.taskClaimed) tasks.pet = parsed.taskDate || null;
+      if (tasks.feed_berries === null && parsed.taskClaimed) tasks.feed_berries = parsed.taskDate || null;
+      if (tasks.login !== todayKey()) {
+        tasks.login = todayKey();
+        parsed.honey = Number(parsed.honey ?? parsed.mice) || 0;
+        parsed.honey += 10;
+        localStorage.setItem(PET_KEY, JSON.stringify({ ...parsed, tasks }));
+      }
       return {
         ...PET_DEFAULT,
         ...parsed,
@@ -153,6 +164,7 @@
       'pageOpened',
       'taskCompleted',
       'discountRedeemed',
+      'foodPurchased',
       'petPetted',
       'petFed',
       'petRenamed'

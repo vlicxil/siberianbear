@@ -1,5 +1,6 @@
 import {
   TASKS,
+  FOODS,
   DISCOUNTS,
   STORAGE_KEY,
   normalizeState,
@@ -11,9 +12,11 @@ import {
   completedTaskCount,
   taskSummary,
   petState,
-  feedState,
+  feedFoodState,
+  buyFoodState,
   visitDiscountsState,
-  redeemDiscountState
+  redeemDiscountState,
+  MAX_DAILY_ACTIONS
 } from "./tamagotchi.js";
 import { nativeBridge } from "./bridge.js";
 
@@ -25,6 +28,11 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   '"': "&quot;",
   "'": "&#39;"
 }[character]));
+
+if (new URLSearchParams(window.location.search).get("reset") === "1") {
+  localStorage.removeItem(STORAGE_KEY);
+  window.history.replaceState({}, "", window.location.pathname);
+}
 
 function loadState() {
   try {
@@ -53,7 +61,6 @@ function setStat(name, value) {
 
 function taskTitle(task) {
   if (task.id === "pet") return `Погладь ${accusative(state.name)}`;
-  if (task.id === "feed") return `Покорми ${accusative(state.name)}`;
   return task.title;
 }
 
@@ -103,6 +110,36 @@ function renderDiscounts() {
   }).join("");
 }
 
+function renderFood() {
+  const usesLeft = Math.max(0, MAX_DAILY_ACTIONS - state.feedUses);
+  $("food-grid").innerHTML = FOODS.map((food) => {
+    const inventory = state.food?.[food.id] || 0;
+    const canBuy = state.honey >= food.cost;
+    const canFeed = inventory > 0 && usesLeft > 0;
+    return `
+      <article class="food-card food-${food.id}">
+        <div class="food-top">
+          <span class="food-icon"><svg class="icon"><use href="#icon-${food.icon}"/></svg></span>
+          <div class="food-copy">
+            <strong>${escapeHtml(food.title)}</strong>
+            <span>${escapeHtml(food.note)}</span>
+          </div>
+          <span class="food-stock">×${inventory}</span>
+        </div>
+        <div class="food-stats">+${food.satiety} сытости · +${food.energy} энергии · +${food.mood} настроения</div>
+        <div class="food-actions">
+          <button class="food-buy" type="button" data-buy-food="${food.id}"${canBuy ? "" : " disabled"}>
+            <svg class="barrel-mini" aria-hidden="true"><use href="#icon-barrel"/></svg>${food.cost}
+          </button>
+          <button class="food-feed" type="button" data-feed-food="${food.id}"${canFeed ? "" : " disabled"}>
+            Кормить
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
 function render() {
   $("pet-name").textContent = state.name;
 
@@ -111,10 +148,15 @@ function render() {
   setStat("mood", state.mood);
 
   $("honey-value").textContent = state.honey;
+  $("pet-uses").textContent = `${state.petUses}/${MAX_DAILY_ACTIONS}`;
+  $("feed-uses").textContent = `${state.feedUses}/${MAX_DAILY_ACTIONS}`;
+  $("pet-button").disabled = state.petUses >= MAX_DAILY_ACTIONS;
+  $("feed-button").disabled = state.feedUses >= MAX_DAILY_ACTIONS;
   $("streak-value").textContent = state.streak;
   $("streak-word").textContent = daysWord(state.streak);
 
   renderTasks();
+  renderFood();
   renderDiscounts();
 }
 
@@ -134,6 +176,10 @@ function rewardMessage(earned) {
 
 function pet() {
   const result = petState(state, todayKey());
+  if (!result.allowed) {
+    toast("Погладить можно только 3 раза в сутки");
+    return;
+  }
   state = result.state;
   saveState();
   render();
@@ -159,8 +205,14 @@ function pet() {
   });
 }
 
-function feed() {
-  const result = feedState(state, todayKey());
+function feedFood(foodId) {
+  const result = feedFoodState(state, foodId, todayKey());
+  if (!result.allowed) {
+    toast(result.reason === "limit"
+      ? "Кормить можно только 3 раза в сутки"
+      : "Сначала купи эту еду за бочонки мёда");
+    return;
+  }
   state = result.state;
   saveState();
   render();
@@ -175,7 +227,7 @@ function feed() {
   } else if (!result.fed) {
     toast("Тайга уже сыта");
   } else {
-    toast("Тайга с аппетитом поела");
+    toast(`Тайга съела: ${result.food.title}`);
   }
 
   nativeBridge.send("petFed", {
@@ -184,6 +236,25 @@ function feed() {
     energy: state.energy,
     honey: state.honey
   });
+}
+
+function buyFood(foodId) {
+  const result = buyFoodState(state, foodId);
+  if (!result.ok) {
+    toast(result.reason === "not_enough"
+      ? `Не хватает ${result.food.cost - state.honey} бочонков мёда`
+      : "Еда не найдена");
+    return;
+  }
+  state = result.state;
+  saveState();
+  render();
+  toast(`${result.food.title} добавлены в запас`);
+  nativeBridge.send("foodPurchased", { food: foodId, cost: result.food.cost, honey: state.honey });
+}
+
+function focusFood() {
+  $("food-section").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function markDiscountsVisited() {
@@ -286,12 +357,19 @@ $("rename-input").addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeRename();
 });
 $("pet-button").addEventListener("click", pet);
-$("feed-button").addEventListener("click", feed);
+$("feed-button").addEventListener("click", focusFood);
 $("discounts-toggle").addEventListener("click", toggleDiscounts);
 
 $("discounts-grid").addEventListener("click", (event) => {
   const button = event.target.closest("[data-buy]");
   if (button) buyDiscount(button);
+});
+
+$("food-grid").addEventListener("click", (event) => {
+  const buyButton = event.target.closest("[data-buy-food]");
+  const feedButton = event.target.closest("[data-feed-food]");
+  if (buyButton) buyFood(buyButton.dataset.buyFood);
+  if (feedButton) feedFood(feedButton.dataset.feedFood);
 });
 
 if ("IntersectionObserver" in window) {
