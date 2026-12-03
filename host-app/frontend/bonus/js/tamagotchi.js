@@ -151,13 +151,6 @@ export function applyDailyState(state, today = todayKey()) {
   return next;
 }
 
-export function moodInfo(mood) {
-  if (mood >= 85) return { emoji: "😊", text: "Счастлив и бодр" };
-  if (mood >= 60) return { emoji: "🙂", text: "В хорошем настроении" };
-  if (mood >= 35) return { emoji: "😔", text: "Скучает по тебе" };
-  return { emoji: "😢", text: "Грустит без внимания" };
-}
-
 export function accusative(name) {
   return /[ая]$/i.test(name) ? `${name.slice(0, -1)}у` : name;
 }

@@ -8,7 +8,6 @@ import {
   todayKey,
   daysBetween,
   applyDailyState,
-  moodInfo,
   accusative,
   honeyWord,
   completedTaskCount,
@@ -180,11 +179,7 @@ test("task summary counts only today's completed tasks", () => {
   assert.equal(DISCOUNTS.length, 3);
 });
 
-test("mood labels, Russian plural forms and name cases are correct", () => {
-  assert.equal(moodInfo(95).text, "Счастлив и бодр");
-  assert.equal(moodInfo(60).text, "В хорошем настроении");
-  assert.equal(moodInfo(34).text, "Грустит без внимания");
-
+test("Russian plural forms and name cases are correct", () => {
   assert.equal(honeyWord(1), "бочонок");
   assert.equal(honeyWord(2), "бочонка");
   assert.equal(honeyWord(5), "бочонков");
