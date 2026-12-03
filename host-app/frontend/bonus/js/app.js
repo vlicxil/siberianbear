@@ -45,6 +45,7 @@ function loadState() {
 
 let state = applyDailyState(loadState());
 let discountsVisited = false;
+let tasksOpen = false;
 
 function saveState() {
   try {
@@ -67,6 +68,7 @@ function taskTitle(task) {
 function renderTasks() {
   const done = completedTaskCount(state);
   $("tasks-progress").textContent = `${done} / ${TASKS.length}`;
+  $("tasks-alert").hidden = tasksOpen || done === 0;
 
   $("task-list").innerHTML = taskSummary(state).map((task) => `
     <div class="task-row${task.done ? " is-done" : ""}">
@@ -174,7 +176,29 @@ function rewardMessage(earned) {
   return `+${earned} ${honeyWord(earned)} мёда`;
 }
 
+function statChangeMessage(changes, earned = 0) {
+  const parts = Object.entries(changes)
+    .filter(([, value]) => value > 0)
+    .map(([label, value]) => `${label} +${value}`);
+  if (earned) parts.push(rewardMessage(earned));
+  return parts.join(" · ");
+}
+
+function animateAction(type, button) {
+  const hero = $("hero-card");
+  hero.classList.remove("is-petting", "is-feeding");
+  void hero.offsetWidth;
+  hero.classList.add(type === "pet" ? "is-petting" : "is-feeding");
+
+  if (button) {
+    button.classList.remove("is-activated");
+    void button.offsetWidth;
+    button.classList.add("is-activated");
+  }
+}
+
 function pet() {
+  const previous = state;
   const result = petState(state, todayKey());
   if (!result.allowed) {
     toast("Погладить можно только 3 раза в сутки");
@@ -183,18 +207,28 @@ function pet() {
   state = result.state;
   saveState();
   render();
+  animateAction("pet", $("pet-button"));
 
+  const message = [
+    result.completed.length ? "Задание выполнено!" : "",
+    statChangeMessage({
+    "Настроение": state.mood - previous.mood,
+    "Энергия": state.energy - previous.energy
+    }, result.earned)
+  ].filter(Boolean).join(" · ");
+  if (message) {
+    toast(message);
+  } else if (result.wasHappy) {
+    toast("Тайга и так счастлива");
+  } else {
+    toast("Тайга довольно урчит");
+  }
   if (result.completed.length) {
-    toast(`${rewardMessage(result.earned)} за задания`);
     nativeBridge.send("taskCompleted", {
       completed: result.completed,
       earned: result.earned,
       honey: state.honey
     });
-  } else if (result.wasHappy) {
-    toast("Тайга и так счастлива");
-  } else {
-    toast("Тайга довольно урчит");
   }
 
   nativeBridge.send("petPetted", {
@@ -206,6 +240,7 @@ function pet() {
 }
 
 function feedFood(foodId) {
+  const previous = state;
   const result = feedFoodState(state, foodId, todayKey());
   if (!result.allowed) {
     toast(result.reason === "limit"
@@ -216,18 +251,27 @@ function feedFood(foodId) {
   state = result.state;
   saveState();
   render();
+  animateAction("feed", $("food-grid").querySelector(`[data-feed-food="${foodId}"]`));
 
+  const message = [
+    result.completed.length ? "Задание выполнено!" : "",
+    statChangeMessage({
+    "Сытость": state.satiety - previous.satiety,
+    "Энергия": state.energy - previous.energy,
+    "Настроение": state.mood - previous.mood
+    }, result.earned)
+  ].filter(Boolean).join(" · ");
+  if (message) {
+    toast(message);
+  } else {
+    toast(`Тайга съела: ${result.food.title}`);
+  }
   if (result.completed.length) {
-    toast(`${rewardMessage(result.earned)} за задания`);
     nativeBridge.send("taskCompleted", {
       completed: result.completed,
       earned: result.earned,
       honey: state.honey
     });
-  } else if (!result.fed) {
-    toast("Тайга уже сыта");
-  } else {
-    toast(`Тайга съела: ${result.food.title}`);
   }
 
   nativeBridge.send("petFed", {
@@ -267,7 +311,7 @@ function markDiscountsVisited() {
   state = result.state;
   saveState();
   render();
-  toast(`${rewardMessage(result.earned)} за задание «Скидки»`);
+  toast(`Задание выполнено! · ${rewardMessage(result.earned)}`);
   nativeBridge.send("taskCompleted", {
     completed: result.completed,
     earned: result.earned,
@@ -345,6 +389,15 @@ function toggleDiscounts() {
   toggle.setAttribute("aria-expanded", String(!collapsed));
 }
 
+function toggleTasks() {
+  tasksOpen = !tasksOpen;
+  const panel = $("tasks-panel");
+  const toggle = $("tasks-toggle");
+  panel.hidden = !tasksOpen;
+  toggle.setAttribute("aria-expanded", String(tasksOpen));
+  renderTasks();
+}
+
 saveState();
 render();
 
@@ -358,6 +411,7 @@ $("rename-input").addEventListener("keydown", (event) => {
 });
 $("pet-button").addEventListener("click", pet);
 $("feed-button").addEventListener("click", focusFood);
+$("tasks-toggle").addEventListener("click", toggleTasks);
 $("discounts-toggle").addEventListener("click", toggleDiscounts);
 
 $("discounts-grid").addEventListener("click", (event) => {

@@ -58,9 +58,9 @@ test("first visit sets today's date without reducing stats", () => {
 test("missed days reduce stats more strongly and reset daily tasks", () => {
   const previous = normalizeState({ ...DEFAULT_STATE, satiety: 50, energy: 50, mood: 50, lastVisitDate: "2026-12-01", tasks: { pet: "2026-12-01" } });
   const state = applyDailyState(previous, TODAY);
-  assert.equal(state.satiety, 28);
-  assert.equal(state.energy, 32);
-  assert.equal(state.mood, 33);
+  assert.equal(state.satiety, 16);
+  assert.equal(state.energy, 22);
+  assert.equal(state.mood, 26);
   assert.equal(state.streak, 1);
   assert.equal(completedTaskCount(state, TODAY), 1);
 });

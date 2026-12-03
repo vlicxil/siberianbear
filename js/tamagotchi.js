@@ -160,9 +160,9 @@ export function applyDailyState(state, today = todayKey()) {
   } else if (next.lastVisitDate !== today) {
     const missedDays = Math.max(1, daysBetween(next.lastVisitDate, today));
     const extraDays = Math.max(0, missedDays - 1);
-    next.satiety = clamp(next.satiety - Math.min(45, 12 + extraDays * 10), 10, 100);
-    next.energy = clamp(next.energy - Math.min(35, 10 + extraDays * 8), 10, 100);
-    next.mood = clamp(next.mood - Math.min(40, 9 + extraDays * 8), 10, 100);
+    next.satiety = clamp(next.satiety - Math.min(60, 20 + extraDays * 14), 5, 100);
+    next.energy = clamp(next.energy - Math.min(50, 16 + extraDays * 12), 5, 100);
+    next.mood = clamp(next.mood - Math.min(55, 14 + extraDays * 10), 5, 100);
     next.streak = missedDays === 1 ? (next.streak || 0) + 1 : 1;
     next.lastVisitDate = today;
   }

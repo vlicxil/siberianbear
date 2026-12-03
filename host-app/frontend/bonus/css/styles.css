@@ -140,7 +140,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 12px 14px 28px;
+  padding: 12px 14px 104px;
 }
 
 .panel {
@@ -151,7 +151,9 @@ button {
 }
 
 .hero-card {
-  position: relative;
+  position: sticky;
+  top: 64px;
+  z-index: 20;
   overflow: hidden;
   padding: 18px 18px 0;
   border-radius: 24px;
@@ -253,6 +255,62 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  transform-origin: 50% 88%;
+}
+
+.bear-scene::after {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  color: #fff7c2;
+  font-size: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px) scale(.6);
+}
+
+.hero-card.is-petting .bear-scene svg {
+  animation: bear-pet .7s ease-in-out;
+}
+
+.hero-card.is-feeding .bear-scene svg {
+  animation: bear-feed .8s ease-in-out;
+}
+
+.hero-card.is-petting .bear-scene::after {
+  content: "✦";
+  animation: bear-sparkle .7s ease-out;
+}
+
+.hero-card.is-feeding .bear-scene::after {
+  content: "♥";
+  color: #f39b93;
+  animation: bear-heart .8s ease-out;
+}
+
+@keyframes bear-pet {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-2deg) translateY(-4px); }
+  50% { transform: rotate(2deg) translateY(0); }
+  75% { transform: rotate(-1deg) translateY(-2px); }
+}
+
+@keyframes bear-feed {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.025, .98); }
+  60% { transform: scale(.99, 1.02); }
+}
+
+@keyframes bear-sparkle {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(.6) rotate(-20deg); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -28px) scale(1.2) rotate(20deg); }
+}
+
+@keyframes bear-heart {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(.5); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(1.15); }
 }
 
 .stats-card {
@@ -440,7 +498,103 @@ button {
   margin: 0;
 }
 
-.tasks-panel { padding: 15px 14px; }
+.tasks-launcher { overflow: hidden; }
+
+.tasks-launcher-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  padding: 11px 12px;
+  text-align: left;
+}
+
+.tasks-launcher-icon {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 13px;
+  background: #eaf4ff;
+  color: #2f80ed;
+}
+
+.tasks-launcher-icon .icon { width: 22px; height: 22px; }
+
+.tasks-alert {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ef625f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(190, 62, 62, 0.3);
+}
+
+.tasks-launcher-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tasks-launcher-copy strong {
+  color: #2f251d;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tasks-launcher-button .tasks-progress {
+  margin-left: auto;
+}
+
+.tasks-chevron {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #7e8b99;
+  transform: rotate(90deg);
+  transition: transform .2s ease;
+}
+
+.tasks-launcher-button[aria-expanded="true"] .tasks-chevron {
+  transform: rotate(270deg);
+}
+
+.tasks-panel {
+  padding: 0 12px 12px;
+  border-top: 1px solid #eef3f9;
+}
+
+.tasks-panel[hidden] { display: none; }
+
+.tasks-panel .tasks-head {
+  align-items: center;
+  margin: 10px 0 5px;
+}
+
+.tasks-panel-title {
+  color: #5f7082;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.tasks-panel-hint {
+  color: #9aa8b8;
+  font-size: 9px;
+}
 
 .tasks-head {
   display: flex;
@@ -540,9 +694,20 @@ button {
 .task-row.is-done .task-row-copy strong { color: #5b6b7a; }
 
 .action-row {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 40;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  width: min(100%, 520px);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(234, 244, 251, 0.94);
+  box-shadow: 0 -8px 20px rgba(38, 91, 133, 0.12);
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .action-button {
@@ -583,11 +748,31 @@ button {
 }
 
 .action-feed {
-  background: #a9c2da;
-  box-shadow: 0 9px 20px rgba(120, 150, 180, 0.2);
+  background: linear-gradient(135deg, #3b9bf6, #2f80ed);
+  box-shadow: 0 9px 20px rgba(47, 128, 237, 0.28);
 }
 
 .action-button:active { transform: scale(0.97); }
+
+.action-button.is-activated {
+  animation: action-pop .42s ease-out;
+}
+
+.action-button.is-activated .icon {
+  animation: action-icon .55s ease-out;
+}
+
+@keyframes action-pop {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(.94); }
+  75% { transform: scale(1.03); }
+}
+
+@keyframes action-icon {
+  0%, 100% { transform: rotate(0) scale(1); }
+  45% { transform: rotate(-12deg) scale(1.18); }
+  75% { transform: rotate(8deg) scale(1); }
+}
 
 .food-section { padding: 14px; }
 
@@ -695,6 +880,11 @@ button {
   cursor: default;
   background: #eef2f6;
   color: #a3afbc;
+}
+
+.food-buy:active:not(:disabled),
+.food-feed:active:not(:disabled) {
+  transform: scale(.94);
 }
 
 .discounts-section { display: flex; flex-direction: column; }
@@ -844,7 +1034,7 @@ button {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  top: calc(72px + env(safe-area-inset-top));
   z-index: 80;
   max-width: 88%;
   padding: 11px 16px;
@@ -856,13 +1046,19 @@ button {
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 12px);
+  transform: translate(-50%, -12px);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+  animation: toast-pop .24s ease-out;
+}
+
+@keyframes toast-pop {
+  0% { transform: translate(-50%, -12px) scale(.94); }
+  100% { transform: translate(-50%, 0) scale(1); }
 }
 
 .rename-dialog {
@@ -933,7 +1129,7 @@ button {
 
 @media (max-width: 380px) {
   .page-bar { padding: 10px 13px; }
-  .screen-body { gap: 12px; padding: 10px 12px 24px; }
+  .screen-body { gap: 12px; padding: 10px 12px 104px; }
   .hero-card { padding: 15px 15px 0; border-radius: 24px; }
   .hero-name-row h2 { font-size: 28px; }
   .bear-scene { margin-left: -15px; margin-right: -15px; }
