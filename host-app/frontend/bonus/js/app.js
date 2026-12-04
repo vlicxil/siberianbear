@@ -2,6 +2,8 @@ import {
   TASKS,
   FOODS,
   DISCOUNTS,
+  CUSTOMIZATION,
+  OUTFITS,
   STORAGE_KEY,
   normalizeState,
   applyDailyState,
@@ -16,6 +18,8 @@ import {
   buyFoodState,
   visitDiscountsState,
   redeemDiscountState,
+  buyCustomizationState,
+  buyOutfitState,
   MAX_DAILY_ACTIONS
 } from "./tamagotchi.js";
 import { nativeBridge } from "./bridge.js";
@@ -201,6 +205,76 @@ function renderFood() {
   }).join("");
 }
 
+function applyCustomization() {
+  const customization = state.customization || {};
+  $("hero-card").dataset.bearColor = customization.color || "classic";
+  for (const category of Object.keys(CUSTOMIZATION)) {
+    const element = $(`bear-custom-${category}`);
+    if (element) element.dataset.item = customization[category] || CUSTOMIZATION[category][0].id;
+  }
+}
+
+function renderCustomization() {
+  const wardrobe = state.wardrobe || {};
+  for (const [category, options] of Object.entries(CUSTOMIZATION)) {
+    const container = $(`custom-${category}-options`);
+    if (!container) continue;
+    const owned = new Set(wardrobe[category] || []);
+    const selected = state.customization?.[category] || options[0].id;
+    container.innerHTML = options.map((option) => {
+      const isOwned = owned.has(option.id);
+      const isSelected = selected === option.id;
+      const streakLocked = !isOwned && option.minStreak && state.streak < option.minStreak;
+      const canBuy = isOwned || (!streakLocked && state.honey >= option.cost);
+      const price = option.cost
+        ? `<span class="customization-price"><svg class="barrel-mini" aria-hidden="true"><use href="#icon-barrel"/></svg>${option.cost}</span>`
+        : `<span class="customization-free">Бесплатно</span>`;
+      const meta = isOwned
+        ? '<span class="customization-owned">Есть</span>'
+        : streakLocked
+          ? `<span class="customization-locked">Серия ${option.minStreak} дн.</span>`
+          : option.minStreak
+            ? '<span class="customization-unlocked">Открыто за серию</span>'
+          : price;
+      return `
+        <button class="customization-option${isSelected ? " is-selected" : ""}" type="button"
+          data-custom-category="${category}" data-custom-id="${option.id}"${canBuy ? "" : " disabled"}>
+          <strong>${escapeHtml(option.title)}</strong>
+          <span class="customization-rarity">${escapeHtml(option.rarity || "Обычный")}</span>
+          ${meta}
+        </button>
+      `;
+    }).join("");
+  }
+}
+
+function renderOutfits() {
+  const container = $("custom-outfit-options");
+  if (!container) return;
+  const owned = new Set(state.wardrobe?.outfits || []);
+  const selected = state.outfit || null;
+  container.innerHTML = OUTFITS.map((outfit) => {
+    const isOwned = owned.has(outfit.id);
+    const isSelected = selected === outfit.id;
+    const canBuy = isOwned || state.honey >= outfit.cost;
+    const meta = isOwned
+      ? '<span class="customization-owned">Есть</span>'
+      : `<span class="customization-price"><svg class="barrel-mini" aria-hidden="true"><use href="#icon-barrel"/></svg>${outfit.cost}</span>`;
+    return `
+      <button class="customization-outfit${isSelected ? " is-selected" : ""}" type="button"
+        data-outfit-id="${outfit.id}"${canBuy ? "" : " disabled"}>
+        <span class="customization-outfit-icon">${outfit.id === "classic" ? "🐻" : outfit.id === "new_year" ? "🎄" : outfit.id === "halloween" ? "🎃" : outfit.id === "beach" ? "☀️" : "🌸"}</span>
+        <span class="customization-outfit-copy">
+          <strong>${escapeHtml(outfit.title)}</strong>
+          <small>${escapeHtml(outfit.description)}</small>
+          <span class="customization-rarity">${escapeHtml(outfit.rarity)}</span>
+          ${meta}
+        </span>
+      </button>
+    `;
+  }).join("");
+}
+
 function render() {
   $("pet-name").textContent = state.name;
 
@@ -219,6 +293,9 @@ function render() {
   renderTasks();
   renderFood();
   renderDiscounts();
+  applyCustomization();
+  renderOutfits();
+  renderCustomization();
 }
 
 let toastTimer = null;
@@ -451,6 +528,53 @@ function saveRename() {
   nativeBridge.send("petRenamed", { name: clean });
 }
 
+function customize(category, id) {
+  const result = buyCustomizationState(state, category, id);
+  if (!result.ok) {
+    if (result.reason === "honey") {
+      toast(`Нужно ещё ${result.option.cost - state.honey} бочонков мёда`);
+    } else if (result.reason === "streak") {
+      toast(`Нужна серия входов ${result.option.minStreak} дн.`);
+    }
+    return;
+  }
+
+  state = result.state;
+  saveState();
+  render();
+  toast(result.purchased
+    ? `${result.option.title} куплено и надето`
+    : `${result.option.title} надето`);
+  nativeBridge.send("bearCustomized", {
+    category,
+    item: id,
+    purchased: result.purchased,
+    honey: state.honey
+  });
+}
+
+function customizeOutfit(id) {
+  const result = buyOutfitState(state, id);
+  if (!result.ok) {
+    if (result.reason === "honey") {
+      toast(`Нужно ещё ${result.outfit.cost - state.honey} бочонков мёда`);
+    }
+    return;
+  }
+
+  state = result.state;
+  saveState();
+  render();
+  toast(result.purchased
+    ? `${result.outfit.title} куплен и надет`
+    : `${result.outfit.title} надет`);
+  nativeBridge.send("bearOutfitEquipped", {
+    outfit: id,
+    purchased: result.purchased,
+    honey: state.honey
+  });
+}
+
 function goBack() {
   if (window.SiberianBearApp || window.parent !== window) {
     nativeBridge.requestClose();
@@ -492,6 +616,15 @@ $("rename-save").addEventListener("click", saveRename);
 $("rename-input").addEventListener("keydown", (event) => {
   if (event.key === "Enter") saveRename();
   if (event.key === "Escape") closeRename();
+});
+$("rename-dialog").addEventListener("click", (event) => {
+  const outfit = event.target.closest("[data-outfit-id]");
+  if (outfit) {
+    customizeOutfit(outfit.dataset.outfitId);
+    return;
+  }
+  const option = event.target.closest("[data-custom-category]");
+  if (option) customize(option.dataset.customCategory, option.dataset.customId);
 });
 $("pet-button").addEventListener("click", pet);
 $("feed-button").addEventListener("click", focusFood);

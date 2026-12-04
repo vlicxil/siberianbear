@@ -6,6 +6,8 @@ import {
   MAX_DAILY_ACTIONS,
   TASKS,
   DISCOUNTS,
+  CUSTOMIZATION,
+  OUTFITS,
   normalizeState,
   todayKey,
   daysBetween,
@@ -18,7 +20,9 @@ import {
   feedFoodState,
   buyFoodState,
   visitDiscountsState,
-  redeemDiscountState
+  redeemDiscountState,
+  buyCustomizationState,
+  buyOutfitState
 } from "../js/tamagotchi.js";
 
 const TODAY = "2026-12-03";
@@ -145,6 +149,65 @@ test("task summary and food definitions stay in sync", () => {
   assert.equal(taskSummary(state, TODAY).length, TASKS.length);
   assert.equal(FOODS.length, 3);
   assert.equal(DISCOUNTS.length, 3);
+});
+
+test("customization keeps free defaults and charges for new wardrobe items", () => {
+  const state = freshState();
+  assert.deepEqual(state.customization, { color: "classic", headwear: "none", glasses: "none", mittens: "none" });
+  assert.deepEqual(state.wardrobe, { outfits: ["classic"], color: ["classic"], headwear: ["none"], glasses: ["none"], mittens: ["none"] });
+  assert.equal(CUSTOMIZATION.headwear.some((item) => item.id === "crown"), true);
+  assert.equal(CUSTOMIZATION.color.find((item) => item.id === "rose").cost, 0);
+  assert.equal(CUSTOMIZATION.color.find((item) => item.id === "black").cost, 180);
+  assert.equal(CUSTOMIZATION.color.find((item) => item.id === "white").minStreak, 10);
+  assert.equal(CUSTOMIZATION.headwear.some((item) => item.id === "santa"), true);
+  assert.equal(CUSTOMIZATION.headwear.some((item) => item.id === "witch"), true);
+  assert.equal(CUSTOMIZATION.mittens.some((item) => item.id === "pumpkin"), true);
+
+  const blocked = buyCustomizationState(state, "headwear", "wizard");
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.reason, "streak");
+
+  const richState = { ...state, honey: 150, streak: 3 };
+  const purchased = buyCustomizationState(richState, "headwear", "crown");
+  assert.equal(purchased.ok, true);
+  assert.equal(purchased.purchased, true);
+  assert.equal(purchased.state.honey, 30);
+  assert.equal(purchased.state.customization.headwear, "crown");
+
+  const equipped = buyCustomizationState(purchased.state, "headwear", "none");
+  assert.equal(equipped.ok, true);
+  assert.equal(equipped.purchased, false);
+  assert.equal(equipped.state.honey, 30);
+  assert.equal(equipped.state.outfit, null);
+});
+
+test("ready-made outfits buy and equip a complete look", () => {
+  const state = freshState();
+  assert.equal(OUTFITS.some((outfit) => outfit.id === "new_year"), true);
+  assert.equal(OUTFITS.some((outfit) => outfit.id === "halloween"), true);
+  assert.equal(OUTFITS.some((outfit) => outfit.id === "beach"), true);
+
+  const blocked = buyOutfitState(state, "halloween");
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.reason, "honey");
+
+  const purchased = buyOutfitState({ ...state, honey: 200 }, "new_year");
+  assert.equal(purchased.ok, true);
+  assert.equal(purchased.purchased, true);
+  assert.equal(purchased.state.honey, 20);
+  assert.equal(purchased.state.outfit, "new_year");
+  assert.deepEqual(purchased.state.customization, {
+    color: "classic",
+    headwear: "santa",
+    glasses: "snowflake",
+    mittens: "santa"
+  });
+  assert.equal(purchased.state.wardrobe.headwear.includes("santa"), true);
+
+  const equipped = buyOutfitState(purchased.state, "new_year");
+  assert.equal(equipped.ok, true);
+  assert.equal(equipped.purchased, false);
+  assert.equal(equipped.state.honey, 20);
 });
 
 test("Russian plural forms and name cases are correct", () => {

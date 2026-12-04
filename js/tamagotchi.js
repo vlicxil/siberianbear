@@ -50,6 +50,106 @@ export const DISCOUNTS = Object.freeze([
   })
 ]);
 
+export const CUSTOMIZATION = Object.freeze({
+  color: Object.freeze([
+    Object.freeze({ id: "classic", title: "Классический", cost: 0, rarity: "Базовый" }),
+    Object.freeze({ id: "rose", title: "Розовый", cost: 0, rarity: "Бесплатный" }),
+    Object.freeze({ id: "honey", title: "Медовый", cost: 25, rarity: "Недорогой" }),
+    Object.freeze({ id: "lavender", title: "Лавандовый", cost: 100, rarity: "Дорогой" }),
+    Object.freeze({ id: "sky", title: "Небесный", cost: 0, rarity: "За серию", minStreak: 5 }),
+    Object.freeze({ id: "mint", title: "Мятный", cost: 0, rarity: "За серию", minStreak: 7 }),
+    Object.freeze({ id: "black", title: "Чёрный", cost: 180, rarity: "Дорогой" }),
+    Object.freeze({ id: "white", title: "Белый", cost: 0, rarity: "За серию", minStreak: 10 })
+  ]),
+  headwear: Object.freeze([
+    Object.freeze({ id: "none", title: "Без головного убора", cost: 0, rarity: "Базовый" }),
+    Object.freeze({ id: "flower", title: "Цветочек", cost: 0, rarity: "Бесплатный" }),
+    Object.freeze({ id: "cap", title: "Кепка", cost: 25, rarity: "Недорогой" }),
+    Object.freeze({ id: "beanie", title: "Тёплая шапка", cost: 50, rarity: "Недорогой" }),
+    Object.freeze({ id: "crown", title: "Корона", cost: 120, rarity: "Дорогой" }),
+    Object.freeze({ id: "wizard", title: "Шляпа волшебника", cost: 0, rarity: "За серию", minStreak: 7 }),
+    Object.freeze({ id: "santa", title: "Шапка Санты", cost: 0, rarity: "За серию", minStreak: 10 }),
+    Object.freeze({ id: "witch", title: "Шляпа ведьмы", cost: 130, rarity: "Дорогой" }),
+    Object.freeze({ id: "bunny", title: "Пасхальные ушки", cost: 80, rarity: "Дорогой" }),
+    Object.freeze({ id: "antlers", title: "Оленьи рожки", cost: 100, rarity: "Дорогой" })
+  ]),
+  glasses: Object.freeze([
+    Object.freeze({ id: "none", title: "Без очков", cost: 0, rarity: "Базовый" }),
+    Object.freeze({ id: "round", title: "Круглые очки", cost: 0, rarity: "Бесплатный" }),
+    Object.freeze({ id: "star", title: "Звёздные очки", cost: 60, rarity: "Дорогой" }),
+    Object.freeze({ id: "shades", title: "Солнечные очки", cost: 90, rarity: "Дорогой" }),
+    Object.freeze({ id: "hearts", title: "Очки-сердечки", cost: 0, rarity: "За серию", minStreak: 5 }),
+    Object.freeze({ id: "snowflake", title: "Снежные очки", cost: 75, rarity: "Дорогой" })
+  ]),
+  mittens: Object.freeze([
+    Object.freeze({ id: "none", title: "Без варежек", cost: 0, rarity: "Базовый" }),
+    Object.freeze({ id: "blue", title: "Синие варежки", cost: 0, rarity: "Бесплатный" }),
+    Object.freeze({ id: "pink", title: "Розовые варежки", cost: 35, rarity: "Недорогой" }),
+    Object.freeze({ id: "green", title: "Мятные варежки", cost: 75, rarity: "Дорогой" }),
+    Object.freeze({ id: "gold", title: "Золотые варежки", cost: 0, rarity: "За серию", minStreak: 7 }),
+    Object.freeze({ id: "santa", title: "Рождественские варежки", cost: 65, rarity: "Дорогой" }),
+    Object.freeze({ id: "pumpkin", title: "Тыквенные варежки", cost: 85, rarity: "Дорогой" })
+  ])
+});
+
+export const OUTFITS = Object.freeze([
+  Object.freeze({
+    id: "classic",
+    title: "Повседневный",
+    description: "Тайга без аксессуаров",
+    cost: 0,
+    rarity: "Базовый",
+    color: "classic",
+    headwear: "none",
+    glasses: "none",
+    mittens: "none"
+  }),
+  Object.freeze({
+    id: "new_year",
+    title: "Новый год",
+    description: "Праздничная зимняя экипировка",
+    cost: 180,
+    rarity: "Праздничный",
+    color: "classic",
+    headwear: "santa",
+    glasses: "snowflake",
+    mittens: "santa"
+  }),
+  Object.freeze({
+    id: "halloween",
+    title: "Хэллоуин",
+    description: "Таинственный образ с тыквенными варежками",
+    cost: 160,
+    rarity: "Праздничный",
+    color: "black",
+    headwear: "witch",
+    glasses: "star",
+    mittens: "pumpkin"
+  }),
+  Object.freeze({
+    id: "beach",
+    title: "Пляжный день",
+    description: "Лёгкий летний образ",
+    cost: 120,
+    rarity: "Сезонный",
+    color: "sky",
+    headwear: "cap",
+    glasses: "shades",
+    mittens: "blue"
+  }),
+  Object.freeze({
+    id: "sweet_summer",
+    title: "Летняя прогулка",
+    description: "Яркий образ для тёплого дня",
+    cost: 90,
+    rarity: "Сезонный",
+    color: "rose",
+    headwear: "flower",
+    glasses: "round",
+    mittens: "pink"
+  })
+]);
+
 export const DEFAULT_STATE = Object.freeze({
   name: "Тайга",
   satiety: 40,
@@ -60,6 +160,9 @@ export const DEFAULT_STATE = Object.freeze({
   tasks: Object.freeze({ login: null, pet: null, feed_berries: null, feed_fish: null, feed_treat: null, discounts: null, care: null }),
   discounts: Object.freeze({ cinema: null, internet: null, camera: null }),
   food: Object.freeze({ berries: 0, fish: 0, treat: 0 }),
+  outfit: "classic",
+  customization: Object.freeze({ color: "classic", headwear: "none", glasses: "none", mittens: "none" }),
+  wardrobe: Object.freeze({ outfits: Object.freeze(["classic"]), color: Object.freeze(["classic"]), headwear: Object.freeze(["none"]), glasses: Object.freeze(["none"]), mittens: Object.freeze(["none"]) }),
   lastVisitDate: null,
   lastPetDate: null,
   lastFeedDate: null,
@@ -102,6 +205,8 @@ export function normalizeState(raw) {
   const rawTasks = source.tasks && typeof source.tasks === "object" ? source.tasks : {};
   const rawDiscounts = source.discounts && typeof source.discounts === "object" ? source.discounts : {};
   const rawFood = source.food && typeof source.food === "object" ? source.food : {};
+  const rawCustomization = source.customization && typeof source.customization === "object" ? source.customization : {};
+  const rawWardrobe = source.wardrobe && typeof source.wardrobe === "object" ? source.wardrobe : {};
   const tasks = {};
 
   for (const task of TASKS) {
@@ -126,6 +231,32 @@ export function normalizeState(raw) {
     food[item.id] = Math.max(0, Math.round(numberOr(rawFood[item.id], 0)));
   }
 
+  const customization = {};
+  const wardrobe = {};
+  const outfitIds = new Set(OUTFITS.map((outfit) => outfit.id));
+  const ownedOutfits = Array.isArray(rawWardrobe.outfits)
+    ? rawWardrobe.outfits.filter((id) => outfitIds.has(id))
+    : [];
+  if (!ownedOutfits.includes(OUTFITS[0].id)) ownedOutfits.unshift(OUTFITS[0].id);
+  wardrobe.outfits = [...new Set(ownedOutfits)];
+  for (const [category, options] of Object.entries(CUSTOMIZATION)) {
+    const ids = new Set(options.map((option) => option.id));
+    const defaultId = options[0].id;
+    const owned = Array.isArray(rawWardrobe[category])
+      ? rawWardrobe[category].filter((id) => ids.has(id))
+      : [];
+    if (!owned.includes(defaultId)) owned.unshift(defaultId);
+    wardrobe[category] = [...new Set(owned)];
+    customization[category] = wardrobe[category].includes(rawCustomization[category])
+      ? rawCustomization[category]
+      : defaultId;
+  }
+  const selectedOutfit = source.outfit === null
+    ? null
+    : wardrobe.outfits.includes(source.outfit)
+      ? source.outfit
+      : OUTFITS[0].id;
+
   return {
     ...DEFAULT_STATE,
     ...source,
@@ -138,12 +269,95 @@ export function normalizeState(raw) {
     tasks,
     discounts,
     food,
+    outfit: selectedOutfit,
+    customization,
+    wardrobe,
     lastVisitDate: dateOrNull(source.lastVisitDate),
     lastPetDate: dateOrNull(source.lastPetDate),
     lastFeedDate: dateOrNull(source.lastFeedDate),
     actionDate: dateOrNull(source.actionDate),
     petUses: Math.max(0, Math.min(MAX_DAILY_ACTIONS, Math.round(numberOr(source.petUses, 0)))),
     feedUses: Math.max(0, Math.min(MAX_DAILY_ACTIONS, Math.round(numberOr(source.feedUses, 0))))
+  };
+}
+
+export function customizationOption(category, id) {
+  return CUSTOMIZATION[category]?.find((option) => option.id === id) || null;
+}
+
+export function buyCustomizationState(state, category, id) {
+  const option = customizationOption(category, id);
+  if (!option) return { ok: false, reason: "unknown" };
+  const wardrobe = Object.fromEntries(
+    Object.entries(state.wardrobe || {}).map(([key, ids]) => [key, [...ids]])
+  );
+  wardrobe[category] ||= [CUSTOMIZATION[category][0].id];
+  const owned = wardrobe[category].includes(id);
+  if (!owned && option.minStreak && state.streak < option.minStreak) {
+    return { ok: false, reason: "streak", option };
+  }
+
+  if (!owned && state.honey < option.cost) {
+    return { ok: false, reason: "honey", option };
+  }
+
+  const next = {
+    ...state,
+    outfit: null,
+    honey: owned ? state.honey : state.honey - option.cost,
+    customization: { ...(state.customization || {}), [category]: id },
+    wardrobe: {
+      ...wardrobe,
+      [category]: owned ? wardrobe[category] : [...wardrobe[category], id]
+    }
+  };
+  return { ok: true, state: next, option, purchased: !owned };
+}
+
+export function outfitOption(id) {
+  return OUTFITS.find((outfit) => outfit.id === id) || null;
+}
+
+export function buyOutfitState(state, id) {
+  const outfit = outfitOption(id);
+  if (!outfit) return { ok: false, reason: "unknown" };
+  const wardrobe = Object.fromEntries(
+    Object.entries(state.wardrobe || {}).map(([key, ids]) => [key, [...ids]])
+  );
+  wardrobe.outfits ||= [OUTFITS[0].id];
+  const owned = wardrobe.outfits.includes(id);
+  if (!owned && state.honey < outfit.cost) {
+    return { ok: false, reason: "honey", outfit };
+  }
+
+  for (const [category, itemId] of Object.entries({
+    color: outfit.color,
+    headwear: outfit.headwear,
+    glasses: outfit.glasses,
+    mittens: outfit.mittens
+  })) {
+    wardrobe[category] ||= [CUSTOMIZATION[category][0].id];
+    if (!wardrobe[category].includes(itemId)) wardrobe[category].push(itemId);
+  }
+  if (!wardrobe.outfits.includes(id)) wardrobe.outfits.push(id);
+
+  return {
+    ok: true,
+    outfit,
+    purchased: !owned,
+    state: {
+      ...state,
+      honey: owned ? state.honey : state.honey - outfit.cost,
+      outfit: id,
+      customization: {
+        ...(state.customization || {}),
+        color: outfit.color,
+        headwear: outfit.headwear,
+        glasses: outfit.glasses,
+        mittens: outfit.mittens
+      },
+      wardrobe
+    }
   };
 }
 
