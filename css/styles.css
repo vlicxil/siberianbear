@@ -41,19 +41,6 @@ button {
   overflow: hidden;
 }
 
-.bear-ear { fill: #80512f; }
-.bear-inner { fill: #57331f; }
-.bear-head { fill: #925c37; }
-.bear-eye { fill: #261b14; }
-.bear-muzzle { fill: #c68d5a; }
-.bear-nose { fill: #2f2017; }
-.bear-mouth {
-  fill: none;
-  stroke: #2f2017;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
 .icon {
   display: block;
   width: 20px;
@@ -1103,16 +1090,6 @@ button {
 .discount-card.is-owned {
   background: #fbfdff;
   opacity: 0.9;
-}
-
-
-.page-note {
-  margin: 0;
-  padding: 0 8px;
-  color: #9aa8b8;
-  font-size: 10px;
-  line-height: 1.4;
-  text-align: center;
 }
 
 .toast {
