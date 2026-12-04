@@ -260,8 +260,12 @@ button {
   height: auto;
 }
 
-.bear-body {
-  transform-box: fill-box;
+.bear-body,
+.bear-paws,
+#bear-custom-headwear,
+#bear-custom-glasses,
+#bear-custom-mittens {
+  transform-box: view-box;
   transform-origin: 50% 88%;
   animation: bear-breathe 5.5s ease-in-out infinite;
 }
@@ -402,11 +406,19 @@ button {
   opacity: 0;
 }
 
-.hero-card.is-petting .bear-body {
+.hero-card.is-petting .bear-body,
+.hero-card.is-petting .bear-paws,
+.hero-card.is-petting #bear-custom-headwear,
+.hero-card.is-petting #bear-custom-glasses,
+.hero-card.is-petting #bear-custom-mittens {
   animation: bear-pet .75s ease-in-out;
 }
 
-.hero-card.is-feeding .bear-body {
+.hero-card.is-feeding .bear-body,
+.hero-card.is-feeding .bear-paws,
+.hero-card.is-feeding #bear-custom-headwear,
+.hero-card.is-feeding #bear-custom-glasses,
+.hero-card.is-feeding #bear-custom-mittens {
   animation: bear-feed 1.35s ease-in-out;
 }
 
@@ -953,6 +965,8 @@ button {
 
 .food-fish .food-icon { background: #eaf4ff; color: #2f80ed; }
 .food-treat .food-icon { background: #fff0ef; color: #e26d66; }
+.food-apple .food-icon { background: #fff0ee; color: #db625e; }
+.food-porridge .food-icon { background: #fff4d9; color: #bd8120; }
 .food-icon .icon { width: 17px; height: 17px; }
 
 .food-copy { min-width: 0; }

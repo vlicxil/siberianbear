@@ -31,7 +31,7 @@ const freshState = (today = TODAY) => applyDailyState(normalizeState(null), toda
 test("default state starts with an empty honey balance and food stock", () => {
   const state = normalizeState(null);
   assert.deepEqual({ name: state.name, satiety: state.satiety, energy: state.energy, mood: state.mood, honey: state.honey }, { name: "Тайга", satiety: 40, energy: 35, mood: 45, honey: 0 });
-  assert.deepEqual(state.food, { berries: 0, fish: 0, treat: 0 });
+  assert.deepEqual(state.food, { berries: 0, fish: 0, treat: 0, apple: 0, porridge: 0 });
   assert.equal(state.tasks.login, null);
   assert.equal(state.tasks.feed_fish, null);
 });
@@ -44,7 +44,7 @@ test("normalizeState clamps values and migrates the old model", () => {
   assert.equal(state.honey, 7);
   assert.equal(state.tasks.pet, TODAY);
   assert.equal(state.tasks.feed_berries, TODAY);
-  assert.deepEqual(state.food, { berries: 2, fish: 0, treat: 0 });
+  assert.deepEqual(state.food, { berries: 2, fish: 0, treat: 0, apple: 0, porridge: 0 });
 });
 
 test("first visit sets today's date without reducing stats", () => {
@@ -133,7 +133,7 @@ test("visiting discounts completes its task only once", () => {
 });
 
 test("discount redemption handles success, repeat purchase and lack of honey", () => {
-  const rich = normalizeState({ honey: 500 });
+  const rich = normalizeState({ honey: 1000 });
   const success = redeemDiscountState(rich, "cinema", TODAY);
   assert.equal(success.ok, true);
   assert.equal(success.state.honey, 100);
@@ -147,8 +147,10 @@ test("task summary and food definitions stay in sync", () => {
   const state = normalizeState({ tasks: { pet: TODAY, feed_fish: TODAY } });
   assert.equal(completedTaskCount(state, TODAY), 2);
   assert.equal(taskSummary(state, TODAY).length, TASKS.length);
-  assert.equal(FOODS.length, 3);
-  assert.equal(DISCOUNTS.length, 3);
+  assert.equal(FOODS.length, 5);
+  assert.equal(DISCOUNTS.length, 5);
+  assert.equal(FOODS.find((food) => food.id === "porridge").satiety, 28);
+  assert.equal(DISCOUNTS.find((discount) => discount.id === "cinema").cost, 900);
 });
 
 test("customization keeps free defaults and charges for new wardrobe items", () => {

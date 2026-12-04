@@ -4,7 +4,9 @@ export const MAX_DAILY_ACTIONS = 3;
 export const FOODS = Object.freeze([
   Object.freeze({ id: "berries", title: "Ягоды", note: "Лёгкий перекус", cost: 6, satiety: 10, energy: 2, mood: 3, icon: "berries" }),
   Object.freeze({ id: "fish", title: "Рыбка", note: "Сытный обед", cost: 12, satiety: 20, energy: 8, mood: 4, icon: "fish" }),
-  Object.freeze({ id: "treat", title: "Лакомство", note: "Поднимает настроение", cost: 20, satiety: 12, energy: 15, mood: 10, icon: "treat" })
+  Object.freeze({ id: "treat", title: "Лакомство", note: "Поднимает настроение", cost: 20, satiety: 12, energy: 15, mood: 10, icon: "treat" }),
+  Object.freeze({ id: "apple", title: "Яблоко", note: "Свежий перекус", cost: 16, satiety: 15, energy: 5, mood: 7, icon: "apple" }),
+  Object.freeze({ id: "porridge", title: "Медовая каша", note: "Тёплый и питательный завтрак", cost: 28, satiety: 28, energy: 10, mood: 6, icon: "porridge" })
 ]);
 
 export const TASKS = Object.freeze([
@@ -24,7 +26,7 @@ export const DISCOUNTS = Object.freeze([
     tag: "Онлайн-кинотеатр",
     subtitle: "Скидка на фильм",
     label: "−20%",
-    cost: 400,
+    cost: 900,
     icon: "ticket",
     accent: "pink"
   }),
@@ -34,7 +36,7 @@ export const DISCOUNTS = Object.freeze([
     tag: "GPON",
     subtitle: "Скидка на подключение",
     label: "−15%",
-    cost: 550,
+    cost: 1400,
     icon: "wifi",
     accent: "blue"
   }),
@@ -44,9 +46,29 @@ export const DISCOUNTS = Object.freeze([
     tag: "Дозор",
     subtitle: "Скидка на комплект",
     label: "−10%",
-    cost: 700,
+    cost: 2000,
     icon: "camera",
     accent: "green"
+  }),
+  Object.freeze({
+    id: "premium",
+    title: "Премиум-подписка",
+    tag: "Премиум",
+    subtitle: "Доступ к расширенным возможностям",
+    label: "−25%",
+    cost: 2800,
+    icon: "gift",
+    accent: "pink"
+  }),
+  Object.freeze({
+    id: "smart_home",
+    title: "Умный дом",
+    tag: "Комфорт",
+    subtitle: "Скидка на комплект устройств",
+    label: "−18%",
+    cost: 3600,
+    icon: "home",
+    accent: "blue"
   })
 ]);
 
@@ -158,8 +180,8 @@ export const DEFAULT_STATE = Object.freeze({
   honey: 0,
   streak: 0,
   tasks: Object.freeze({ login: null, pet: null, feed_berries: null, feed_fish: null, feed_treat: null, discounts: null, care: null }),
-  discounts: Object.freeze({ cinema: null, internet: null, camera: null }),
-  food: Object.freeze({ berries: 0, fish: 0, treat: 0 }),
+  discounts: Object.freeze({ cinema: null, internet: null, camera: null, premium: null, smart_home: null }),
+  food: Object.freeze({ berries: 0, fish: 0, treat: 0, apple: 0, porridge: 0 }),
   outfit: "classic",
   customization: Object.freeze({ color: "classic", headwear: "none", glasses: "none", mittens: "none" }),
   wardrobe: Object.freeze({ outfits: Object.freeze(["classic"]), color: Object.freeze(["classic"]), headwear: Object.freeze(["none"]), glasses: Object.freeze(["none"]), mittens: Object.freeze(["none"]) }),
@@ -450,7 +472,7 @@ function completeTask(next, taskId, today, completed) {
 }
 
 function completeCareIfReady(next, today, completed) {
-  const fedToday = FOODS.some((food) => next.tasks[`feed_${food.id}`] === today);
+  const fedToday = next.lastFeedDate === today;
   if (next.tasks.pet === today && fedToday) {
     return completeTask(next, "care", today, completed);
   }
