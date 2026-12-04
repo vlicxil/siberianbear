@@ -21,6 +21,7 @@ import {
 import { nativeBridge } from "./bridge.js";
 
 const $ = (id) => document.getElementById(id);
+const TASK_ALERTS_KEY = `${STORAGE_KEY}-task-alerts`;
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -31,6 +32,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 
 if (new URLSearchParams(window.location.search).get("reset") === "1") {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(TASK_ALERTS_KEY);
   window.history.replaceState({}, "", window.location.pathname);
 }
 
@@ -43,9 +45,57 @@ function loadState() {
   }
 }
 
-let state = applyDailyState(loadState());
+function loadTaskAlerts() {
+  const today = todayKey();
+  try {
+    const raw = localStorage.getItem(TASK_ALERTS_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (!parsed || parsed.date !== today || !Array.isArray(parsed.ids)) {
+      return { date: today, ids: [] };
+    }
+    return { date: today, ids: [...new Set(parsed.ids.filter((id) => typeof id === "string"))] };
+  } catch {
+    return { date: today, ids: [] };
+  }
+}
+
+function saveTaskAlerts() {
+  try {
+    localStorage.setItem(TASK_ALERTS_KEY, JSON.stringify(taskAlerts));
+  } catch {
+    // Уведомления продолжают работать в памяти, если localStorage недоступен.
+  }
+}
+
+const loadedState = loadState();
+let state = applyDailyState(loadedState);
+let taskAlerts = loadTaskAlerts();
+let actionTimer = null;
 let discountsVisited = false;
-let tasksOpen = false;
+
+function recordTaskCompletions(ids = []) {
+  const today = todayKey();
+  const current = taskAlerts.date === today ? taskAlerts.ids : [];
+  const unread = new Set(current);
+
+  for (const id of ids) {
+    if (state.tasks[id] === today) unread.add(id);
+  }
+
+  if (taskAlerts.date === today && unread.size === current.length) return;
+  taskAlerts = { date: today, ids: [...unread] };
+  saveTaskAlerts();
+}
+
+function unreadTaskIds() {
+  const today = todayKey();
+  if (taskAlerts.date !== today) return [];
+  return taskAlerts.ids.filter((id) => state.tasks[id] === today);
+}
+
+recordTaskCompletions(
+  Object.keys(state.tasks).filter((id) => state.tasks[id] === todayKey() && loadedState.tasks[id] !== todayKey())
+);
 
 function saveState() {
   try {
@@ -67,8 +117,18 @@ function taskTitle(task) {
 
 function renderTasks() {
   const done = completedTaskCount(state);
+  const unread = unreadTaskIds();
+  const hasUnread = unread.length > 0;
   $("tasks-progress").textContent = `${done} / ${TASKS.length}`;
-  $("tasks-alert").hidden = tasksOpen || done === 0;
+  $("tasks-open").classList.toggle("has-completed", hasUnread);
+  $("tasks-open").setAttribute(
+    "aria-label",
+    hasUnread
+      ? `Задания дня: ${unread.length} новых, выполнено ${done} из ${TASKS.length}`
+      : `Задания дня: выполнено ${done} из ${TASKS.length}`
+  );
+  $("tasks-count").hidden = !hasUnread;
+  $("tasks-count").textContent = unread.length;
 
   $("task-list").innerHTML = taskSummary(state).map((task) => `
     <div class="task-row${task.done ? " is-done" : ""}">
@@ -124,7 +184,6 @@ function renderFood() {
           <span class="food-icon"><svg class="icon"><use href="#icon-${food.icon}"/></svg></span>
           <div class="food-copy">
             <strong>${escapeHtml(food.title)}</strong>
-            <span>${escapeHtml(food.note)}</span>
           </div>
           <span class="food-stock">×${inventory}</span>
         </div>
@@ -184,17 +243,32 @@ function statChangeMessage(changes, earned = 0) {
   return parts.join(" · ");
 }
 
-function animateAction(type, button) {
+function animateAction(type, button, foodId) {
   const hero = $("hero-card");
+  const food = $("bear-food");
+  clearTimeout(actionTimer);
   hero.classList.remove("is-petting", "is-feeding");
+  food.hidden = true;
+
+  if (type === "feed" && foodId) {
+    food.dataset.food = foodId;
+    $("bear-food-icon").setAttribute("href", `#icon-${foodId}`);
+  }
+
   void hero.offsetWidth;
   hero.classList.add(type === "pet" ? "is-petting" : "is-feeding");
+  if (type === "feed" && foodId) food.hidden = false;
 
   if (button) {
     button.classList.remove("is-activated");
     void button.offsetWidth;
     button.classList.add("is-activated");
   }
+
+  actionTimer = setTimeout(() => {
+    hero.classList.remove("is-petting", "is-feeding");
+    food.hidden = true;
+  }, type === "pet" ? 850 : 1550);
 }
 
 function pet() {
@@ -205,6 +279,7 @@ function pet() {
     return;
   }
   state = result.state;
+  recordTaskCompletions(result.completed);
   saveState();
   render();
   animateAction("pet", $("pet-button"));
@@ -249,9 +324,10 @@ function feedFood(foodId) {
     return;
   }
   state = result.state;
+  recordTaskCompletions(result.completed);
   saveState();
   render();
-  animateAction("feed", $("food-grid").querySelector(`[data-feed-food="${foodId}"]`));
+  animateAction("feed", $("food-grid").querySelector(`[data-feed-food="${foodId}"]`), foodId);
 
   const message = [
     result.completed.length ? "Задание выполнено!" : "",
@@ -309,6 +385,7 @@ function markDiscountsVisited() {
   if (!result.completed.length) return;
 
   state = result.state;
+  recordTaskCompletions(result.completed);
   saveState();
   render();
   toast(`Задание выполнено! · ${rewardMessage(result.earned)}`);
@@ -389,13 +466,20 @@ function toggleDiscounts() {
   toggle.setAttribute("aria-expanded", String(!collapsed));
 }
 
-function toggleTasks() {
-  tasksOpen = !tasksOpen;
-  const panel = $("tasks-panel");
-  const toggle = $("tasks-toggle");
-  panel.hidden = !tasksOpen;
-  toggle.setAttribute("aria-expanded", String(tasksOpen));
+function openTasks() {
+  const page = $("tasks-page");
+  taskAlerts = { date: todayKey(), ids: [] };
+  saveTaskAlerts();
+  page.hidden = false;
+  page.querySelector(".tasks-page-body").scrollTop = 0;
   renderTasks();
+  $("tasks-close").focus({ preventScroll: true });
+}
+
+function closeTasks() {
+  $("tasks-page").hidden = true;
+  renderTasks();
+  $("tasks-open").focus({ preventScroll: true });
 }
 
 saveState();
@@ -411,8 +495,12 @@ $("rename-input").addEventListener("keydown", (event) => {
 });
 $("pet-button").addEventListener("click", pet);
 $("feed-button").addEventListener("click", focusFood);
-$("tasks-toggle").addEventListener("click", toggleTasks);
+$("tasks-open").addEventListener("click", openTasks);
+$("tasks-close").addEventListener("click", closeTasks);
 $("discounts-toggle").addEventListener("click", toggleDiscounts);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !$("tasks-page").hidden) closeTasks();
+});
 
 $("discounts-grid").addEventListener("click", (event) => {
   const button = event.target.closest("[data-buy]");

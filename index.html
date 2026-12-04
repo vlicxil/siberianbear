@@ -113,12 +113,8 @@
         <svg class="icon"><use href="#icon-back"/></svg>
       </button>
       <div class="page-heading">
-        <span>Сибирский медведь</span>
         <h1>Мой медвежонок</h1>
       </div>
-      <span class="brand-badge" aria-label="Мой медвежонок Тайга">
-        <svg viewBox="0 0 64 64"><use href="#bear-mark"/></svg>
-      </span>
     </header>
 
     <main class="app-main">
@@ -144,6 +140,10 @@
               </div>
             </div>
             <div class="hero-side">
+              <button class="tasks-button" id="tasks-open" type="button" aria-label="Задания дня">
+                <svg class="icon" aria-hidden="true"><use href="#icon-tasks"/></svg>
+                <span class="tasks-count" id="tasks-count" hidden>0</span>
+              </button>
               <div class="honey-card" aria-label="Баланс бочонков мёда">
                 <span class="honey-icon"><svg class="icon"><use href="#icon-barrel"/></svg></span>
                 <strong class="honey-balance" id="honey-value">0</strong>
@@ -192,22 +192,24 @@
               <ellipse cx="178" cy="211" rx="114" ry="47" fill="#cfe6f7"/>
               <ellipse cx="178" cy="206" rx="103" ry="39" fill="#eaf6ff"/>
 
-              <ellipse cx="178" cy="242" rx="90" ry="78" fill="#7d4b29"/>
-              <circle cx="124" cy="92" r="27" fill="#80512f"/>
-              <circle cx="232" cy="92" r="27" fill="#80512f"/>
-              <circle cx="124" cy="92" r="15" fill="#57331f"/>
-              <circle cx="232" cy="92" r="15" fill="#57331f"/>
-              <ellipse cx="178" cy="145" rx="70" ry="65" fill="url(#fur)"/>
-              <ellipse cx="158" cy="117" rx="29" ry="20" fill="#bc8151" opacity=".3"/>
-              <ellipse cx="178" cy="166" rx="37" ry="28" fill="url(#furLight)"/>
-              <ellipse cx="178" cy="159" rx="12" ry="8" fill="#2f2017"/>
-              <path d="M178 166v7M178 173c-4 5-9 5-12 1M178 173c4 5 9 5 12 1" stroke="#2f2017" stroke-width="2.2" stroke-linecap="round"/>
-              <ellipse cx="153" cy="137" rx="7" ry="9" fill="#261b14"/>
-              <ellipse cx="203" cy="137" rx="7" ry="9" fill="#261b14"/>
-              <circle cx="155" cy="134" r="2.4" fill="#fff"/>
-              <circle cx="205" cy="134" r="2.4" fill="#fff"/>
-              <ellipse cx="136" cy="162" rx="16" ry="11" fill="url(#blush)"/>
-              <ellipse cx="220" cy="162" rx="16" ry="11" fill="url(#blush)"/>
+              <g class="bear-body">
+                <ellipse cx="178" cy="242" rx="90" ry="78" fill="#7d4b29"/>
+                <circle cx="124" cy="92" r="27" fill="#80512f"/>
+                <circle cx="232" cy="92" r="27" fill="#80512f"/>
+                <circle cx="124" cy="92" r="15" fill="#57331f"/>
+                <circle cx="232" cy="92" r="15" fill="#57331f"/>
+                <ellipse cx="178" cy="145" rx="70" ry="65" fill="url(#fur)"/>
+                <ellipse cx="158" cy="117" rx="29" ry="20" fill="#bc8151" opacity=".3"/>
+                <ellipse cx="178" cy="166" rx="37" ry="28" fill="url(#furLight)"/>
+                <ellipse cx="178" cy="159" rx="12" ry="8" fill="#2f2017"/>
+                <path d="M178 166v7M178 173c-4 5-9 5-12 1M178 173c4 5 9 5 12 1" stroke="#2f2017" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="153" cy="137" rx="7" ry="9" fill="#261b14"/>
+                <ellipse cx="203" cy="137" rx="7" ry="9" fill="#261b14"/>
+                <circle cx="155" cy="134" r="2.4" fill="#fff"/>
+                <circle cx="205" cy="134" r="2.4" fill="#fff"/>
+                <ellipse cx="136" cy="162" rx="16" ry="11" fill="url(#blush)"/>
+                <ellipse cx="220" cy="162" rx="16" ry="11" fill="url(#blush)"/>
+              </g>
 
               <path d="M55 244c38-17 84-21 122-17 41 4 79 13 110 27v48H55v-58Z" fill="url(#blanket)"/>
               <path d="M55 252c41-14 83-18 122-14 41 4 79 13 110 25" stroke="#e3f2ff" stroke-width="7" opacity=".8"/>
@@ -224,9 +226,15 @@
               <circle cx="88" cy="132" r="2.2" fill="#fff" opacity=".8"/>
               <circle cx="326" cy="136" r="2.6" fill="#fff" opacity=".7"/>
             </svg>
+            <div class="bear-food" id="bear-food" hidden aria-hidden="true">
+              <span class="bear-food-plate"></span>
+              <svg class="icon"><use id="bear-food-icon" href="#icon-food"/></svg>
+              <span class="bear-food-heart">♥</span>
+            </div>
           </div>
         </section>
 
+        <div class="content-scroll">
         <section class="panel stats-card" aria-label="Состояние медвежонка">
           <div class="stat-row">
             <span class="stat-icon stat-food"><svg class="icon"><use href="#icon-food"/></svg></span>
@@ -267,31 +275,8 @@
               <span class="eyebrow">Купи за мёд</span>
               <h2>Чем покормить Тайгу?</h2>
             </div>
-            <span class="section-tag">до 3 раз в день</span>
           </div>
           <div class="food-grid" id="food-grid"></div>
-        </section>
-
-        <section class="tasks-launcher panel" id="tasks-section" aria-label="Задания дня">
-          <button class="tasks-launcher-button" id="tasks-toggle" type="button" aria-expanded="false" aria-controls="tasks-panel">
-            <span class="tasks-launcher-icon">
-              <svg class="icon"><use href="#icon-tasks"/></svg>
-              <span class="tasks-alert" id="tasks-alert" hidden>!</span>
-            </span>
-            <span class="tasks-launcher-copy">
-              <span class="eyebrow">Ежедневные задания</span>
-              <strong>Задания дня</strong>
-            </span>
-            <span class="tasks-progress" id="tasks-progress">0 / 7</span>
-            <svg class="tasks-chevron" aria-hidden="true"><use href="#icon-back"/></svg>
-          </button>
-          <div class="tasks-panel" id="tasks-panel" hidden>
-            <div class="tasks-head">
-              <span class="tasks-panel-title">Что можно выполнить сегодня</span>
-              <span class="tasks-panel-hint">Награды — мёд</span>
-            </div>
-            <div class="task-list" id="task-list"></div>
-          </div>
         </section>
 
         <section class="discounts-section is-collapsed" id="discounts-section" aria-labelledby="discounts-title">
@@ -303,15 +288,31 @@
               </span>
               <svg class="section-chevron" aria-hidden="true"><use href="#icon-back"/></svg>
             </button>
-            <span class="section-tag">3 предложения</span>
           </div>
           <p class="section-description">Копи бочонки мёда за задания и выбирай скидку. Твоя серия: <strong class="streak-current"><span id="streak-value">0</span> <span id="streak-word">дней</span></strong>.</p>
           <div class="discounts-grid" id="discounts-grid"></div>
         </section>
 
-        <p class="page-note">Тайга живёт в демо-режиме. Прогресс сохраняется на этом устройстве.</p>
+        </div>
       </div>
     </main>
+
+    <section class="tasks-page" id="tasks-page" hidden aria-label="Задания дня">
+      <header class="page-bar">
+        <button class="back-button" id="tasks-close" type="button" aria-label="Вернуться к медвежонку">
+          <svg class="icon"><use href="#icon-back"/></svg>
+        </button>
+        <div class="page-heading">
+          <span>Ежедневные задания</span>
+          <h1>Задания дня</h1>
+        </div>
+        <span class="tasks-progress" id="tasks-progress">0 / 7</span>
+      </header>
+      <div class="tasks-page-body">
+        <p class="tasks-page-lead">Выполняй задания и получай бочонки мёда. Прогресс обновляется каждый день.</p>
+        <div class="task-list tasks-page-list" id="task-list"></div>
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

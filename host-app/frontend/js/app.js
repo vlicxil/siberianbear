@@ -1,6 +1,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const PET_KEY = 'siberian-bear-tamagotchi-v1';
+  const TASK_ALERTS_KEY = `${PET_KEY}-task-alerts`;
   const PET_TASKS = ['login', 'pet', 'feed_berries', 'feed_fish', 'feed_treat', 'discounts', 'care'];
   const PET_DEFAULT = {
     name: 'Тайга',
@@ -20,6 +21,7 @@
 
   if (new URLSearchParams(window.location.search).get('reset') === '1') {
     localStorage.removeItem(PET_KEY);
+    localStorage.removeItem(TASK_ALERTS_KEY);
     window.history.replaceState({}, '', window.location.pathname);
   }
 
